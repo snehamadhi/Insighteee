@@ -2,7 +2,7 @@ import "./style.css";
 import {motion} from "framer-motion";
 import Navbar from "./Components/Navbar"; 
 import HeroSection from "./Components/HeroSection";
-
+import ServicesSection from "./Components/ServicesSec";
 
 function App() {
   return (
@@ -13,7 +13,9 @@ function App() {
     >
     <Navbar />
     <HeroSection />
+    <ServicesSection/>
     </motion.div>
+   
    
   );
 }
