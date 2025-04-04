@@ -6,6 +6,8 @@ import ServicesSection from "./Components/ServicesSec";
 import TeacherCards from "./Components/TeacherCard";
 import Testimonials from "./Components/Testimonials";
 import VideoTabs from "./Components/VideoTabs";
+import ArticlesSection from "./Components/ArticleSection";
+import ImpactStats from "./Components/ImpactStats";
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
     <TeacherCards />
     <Testimonials />
     <VideoTabs />
+    <ArticlesSection/>
+    <ImpactStats/>
     </motion.div>
    
    
