@@ -26,7 +26,7 @@ const teachers = [
 
 const TeacherCards = () => {
   return (
-    <div className="text-center py-16 px-8 bg-gradient-to-r from-pink-200 via-purple-400 to pink-200">
+    <div className="text-center py-16 px-8 bg-gradient-to-r from-pink-200 via-purple-300 to pink-200">
       {/* Section Title */}
       <h2 className="text-4xl font-bold mb-12 text-white drop-shadow-lg">
         200+ Experienced Teachers
