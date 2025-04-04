@@ -50,7 +50,7 @@ const Testimonials = () => {
   };
 
   return (
-    <div className="bg-gradient-to-r from-pink-400 to-purple-600 py-16 px-6 text-white">
+    <div className="bg-gradient-to-r from-pink-200 to-purple-400 py-16 px-6 text-white">
       {/* Title */}
       <h2 className="text-4xl font-bold text-center mb-10">
         Trusted by 1+ million families
