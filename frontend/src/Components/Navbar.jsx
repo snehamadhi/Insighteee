@@ -15,12 +15,12 @@ const Navbar = () => {
     }, []);
 
     return (
-        <nav className="flex items-center justify-between p-4 shadow-md bg-white w-full">
+        <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-[100] px-10 py-4 flex items-center justify-between">
             {/* Logo */}
-            <div className="text-2xl font-bold text-purple-700 ml-26">INSIGHTE</div>
+            <div className="text-2xl font-bold text-purple-700">INSIGHTE</div>
 
-            {/* Navigation Links */}
-            <div className="flex justify-center space-x-8 items-center text-gray-700">
+            {/* Navigation Links - Centered Properly */}
+            <div className="flex items-center space-x-10 text-gray-700">
                 <a href="#home" className="text-sm hover:text-purple-700 transition duration-300">HOME</a>
                 <a href="#about-us" className="text-sm hover:text-purple-700 transition duration-300">ABOUT US</a>
 
@@ -32,7 +32,9 @@ const Navbar = () => {
                     >
                         SERVICES
                     </button>
-                    <div className={`absolute left-0 mt-2 w-40 bg-white text-black rounded-lg shadow-lg transition-all duration-100 ease-in-out ${isOpen ? "block" : "hidden"}`}>
+
+                    {/* Dropdown Menu */}
+                    <div className={`absolute top-full left-0 mt-2 w-48 bg-white text-black rounded-lg shadow-lg z-50 transition-all duration-200 ease-in-out ${isOpen ? "opacity-100 scale-100" : "opacity-0 scale-95 hidden"}`}>
                         <a href="#homecare" className="block px-4 py-2 hover:bg-gray-200 text-sm">Homecare</a>
                         <a href="#shadow-teaching" className="block px-4 py-2 hover:bg-gray-200 text-sm">Shadow Teaching</a>
                         <a href="#counselling" className="block px-4 py-2 hover:bg-gray-200 text-sm">Counselling</a>
@@ -42,15 +44,10 @@ const Navbar = () => {
                 <a href="#contact-us" className="text-sm hover:text-purple-700 transition duration-300">CONTACT US</a>
             </div>
 
-            {/* Right Section */}
-            <div className="flex items-center space-x-6 text-gray-700">
-                <button className="relative overflow-hidden bg-purple-700 text-white px-6 py-2 
-                    rounded-full font-semibold transition-transform duration-300 hover:scale-105 active:scale-95
-                    before:absolute before:inset-0 before:bg-white/20 before:opacity-0 before:rounded-full before:transition-opacity 
-                    before: duration-300 hover:before:opacity-100">
-                    BOOK APPOINTMENT
-                </button>
-            </div>
+            {/* Book Appointment Button - Aligned to Right */}
+            <button className="relative overflow-hidden bg-purple-700 text-white px-6 py-2 rounded-full font-semibold transition-transform duration-300 hover:scale-105 active:scale-95 before:absolute before:inset-0 before:bg-white/20 before:opacity-0 before:rounded-full before:transition-opacity before:duration-300 hover:before:opacity-100">
+                BOOK APPOINTMENT
+            </button>
         </nav>
     );
 };
