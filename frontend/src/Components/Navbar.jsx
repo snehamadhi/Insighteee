@@ -15,14 +15,18 @@ const Navbar = () => {
     }, []);
 
     return (
-        <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-[100] px-10 py-4 flex items-center justify-between">
+        <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-[100] px-10 py-0 flex items-center justify-between">
             {/* Logo */}
-            <div className="text-2xl font-bold text-purple-700">INSIGHTE</div>
+            <div className="flex items-center space-x-3">
+                <img src="\assests\insighte_logo.png" alt="Insighte Logo" className="h-20 " />
+                <span className="text-2xl font-bold text-purple-700"></span>
+            </div>
 
-            {/* Navigation Links - Centered Properly */}
+            {/* Navigation Links */}
             <div className="flex items-center space-x-10 text-gray-700">
                 <a href="#home" className="text-sm hover:text-purple-700 transition duration-300">HOME</a>
-                <a href="#about-us" className="text-sm hover:text-purple-700 transition duration-300">ABOUT US</a>
+                <a href="#about-us" className="text-sm hover:text-purple-700 transition duration-300">ABOUT</a>
+                <a href="#about-us" className="text-sm hover:text-purple-700 transition duration-300">BLOGS</a>
 
                 {/* Services Dropdown */}
                 <div className="relative dropdown">
@@ -44,7 +48,7 @@ const Navbar = () => {
                 <a href="#contact-us" className="text-sm hover:text-purple-700 transition duration-300">CONTACT US</a>
             </div>
 
-            {/* Book Appointment Button - Aligned to Right */}
+            {/* Book Appointment Button */}
             <button className="relative overflow-hidden bg-purple-700 text-white px-6 py-2 rounded-full font-semibold transition-transform duration-300 hover:scale-105 active:scale-95 before:absolute before:inset-0 before:bg-white/20 before:opacity-0 before:rounded-full before:transition-opacity before:duration-300 hover:before:opacity-100">
                 BOOK APPOINTMENT
             </button>
