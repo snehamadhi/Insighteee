@@ -4,7 +4,7 @@ const HeroSection = () => {
   return (
     <section className="relative flex items-center justify-between px-20 py-24 
       bg-gradient-to-r from-pink-100 via-purple-300 to-pink-100 
-      animate-gradientMove rounded-b-[80px] shadow-lg">
+      animate-gradientMove shadow-lg">
       
       {/* Left Side Content (Text) */}
       <motion.div
