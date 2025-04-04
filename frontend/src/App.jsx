@@ -8,6 +8,8 @@ import Testimonials from "./Components/Testimonials";
 import VideoTabs from "./Components/VideoTabs";
 import ArticlesSection from "./Components/ArticleSection";
 import ImpactStats from "./Components/ImpactStats";
+import ExperienceInsight from "./Components/ExperienceSec";
+import Footer from "./Components/Footer";
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
     <VideoTabs />
     <ArticlesSection/>
     <ImpactStats/>
+    <ExperienceInsight/>
+    <Footer/>
     </motion.div>
    
    
