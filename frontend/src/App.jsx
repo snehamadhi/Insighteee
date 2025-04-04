@@ -4,6 +4,7 @@ import Navbar from "./Components/Navbar";
 import HeroSection from "./Components/HeroSection";
 import ServicesSection from "./Components/ServicesSec";
 import TeacherCards from "./Components/TeacherCard";
+import Testimonials from "./Components/Testimonials";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
     <HeroSection />
     <ServicesSection/>
     <TeacherCards />
+    <Testimonials />
     </motion.div>
    
    
