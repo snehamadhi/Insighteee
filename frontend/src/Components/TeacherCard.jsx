@@ -29,7 +29,7 @@ const TeacherCards = () => {
     <div className="text-center py-16 px-8 bg-gray-100">
       {/* Section Title */}
       <h2 className="text-4xl font-bold mb-12 text-purple-800">
-        10,000+ Experienced Teachers
+        200+ Experienced Teachers
       </h2>
 
       {/* Cards Container */}
