@@ -3,6 +3,7 @@ import {motion} from "framer-motion";
 import Navbar from "./Components/Navbar"; 
 import HeroSection from "./Components/HeroSection";
 import ServicesSection from "./Components/ServicesSec";
+import TeacherCards from "./Components/TeacherCard";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
     <Navbar />
     <HeroSection />
     <ServicesSection/>
+    <TeacherCards />
     </motion.div>
    
    
