@@ -50,9 +50,9 @@ const Testimonials = () => {
   };
 
   return (
-    <div className="bg-gradient-to-r from-pink-200 to-purple-400 py-16 px-6 text-white">
+    <div className="bg-gray-100 py-16 px-6">
       {/* Title */}
-      <h2 className="text-4xl font-bold text-center mb-10">
+      <h2 className="text-4xl font-bold text-center mb-10 text-gray-900">
         Trusted by 1+ million families
       </h2>
 
@@ -66,7 +66,7 @@ const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="min-w-[350px] max-w-sm bg-white text-gray-900 shadow-lg rounded-xl p-6"
+              className="min-w-[350px] max-w-sm bg-white text-gray-900 shadow-lg rounded-xl p-6 transition-transform duration-300 hover:scale-105"
             >
               {/* Quote Icon */}
               <div className={`text-3xl font-bold ${testimonial.iconColor}`}>
@@ -95,13 +95,13 @@ const Testimonials = () => {
         {/* Navigation Arrows */}
         <button
           onClick={() => scroll("left")}
-          className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-gray-800 p-3 shadow-lg rounded-full hidden md:block"
+          className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-gray-800 p-3 shadow-lg rounded-full hidden md:block hover:bg-gray-200 transition-all"
         >
           &#8592;
         </button>
         <button
           onClick={() => scroll("right")}
-          className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white text-gray-800 p-3 shadow-lg rounded-full hidden md:block"
+          className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white text-gray-800 p-3 shadow-lg rounded-full hidden md:block hover:bg-gray-200 transition-all"
         >
           &#8594;
         </button>
