@@ -4,19 +4,19 @@ const videoData = [
   {
     title: "Preview a class",
     description:
-      "Outschool teacher, Tammy, sparks creativity in the classroom during a live video class.",
+      "Insighte teacher, Tammy, sparks creativity in the classroom during a live video class.",
     videoUrl: "https://www.youtube.com/embed/xyz123",
   },
   {
     title: "Reignite their love of learning",
     description:
-      "See how Outschool classes inspire curiosity and engagement among students.",
+      "See how Insighte classes inspire curiosity and engagement among students.",
     videoUrl: "https://www.youtube.com/embed/abc456",
   },
   {
     title: "Learn how Insighte works",
     description:
-      "Discover how Outschool connects passionate teachers with eager learners worldwide.",
+      "Discover how Insighte connects passionate teachers with eager learners worldwide.",
     videoUrl: "https://www.youtube.com/embed/def789",
   },
 ];
@@ -57,7 +57,7 @@ const VideoTabs = () => {
           <div className="relative w-full h-80 md:h-[450px] bg-gray-900 rounded-lg overflow-hidden shadow-xl">
             <iframe
               src={videoData[activeIndex].videoUrl}
-              title="Outschool Video"
+              title="Insighte Video"
               allowFullScreen
               className="w-full h-full"
             ></iframe>

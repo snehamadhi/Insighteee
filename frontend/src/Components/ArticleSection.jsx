@@ -34,23 +34,27 @@ const ArticleCard = ({ title, author, img, link }) => {
   return (
     <div className="min-w-[280px] md:min-w-[350px] bg-white shadow-lg rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105">
       <img
-  src={img}
-  alt={title}
-  className="w-full h-48 object-contain bg-white rounded-t-xl"
-/>
-
-
+        src={img}
+        alt={title}
+        className="w-full h-48 object-cover rounded-xl"
+      />
       <div className="p-4">
         <p className="text-sm text-gray-600 font-medium">{author}</p>
         <h3 className="text-lg font-semibold text-gray-900 mt-2 line-clamp-2">{title}</h3>
-        <a href={link} className="flex items-center mt-3 text-blue-600 font-medium hover:text-blue-800 transition-all">
-          Read more <FaChevronRight className="ml-2 text-sm" />
+        <a
+          href={link}
+          className="flex items-center mt-3 text-blue-600 font-medium hover:text-blue-800 transition-all"
+        >
+          Read more
         </a>
       </div>
     </div>
   );
 };
 
+
+
+      
 const ArticlesSection = () => {
   const scrollRef = useRef(null);
 

@@ -1,15 +1,15 @@
 const services = [
   {
     title: "Homecare",
-    img: "/assests/homecare.jpg",
+    img: "/assests/homecarepic.jpg",
   },
   {
     title: "Counselling",
-    img: "",
+    img: "/assests/counsellingpic.jpg",
   },
   {
     title: "School Services",
-    img: "https://via.placeholder.com/150",
+    img: "/assests/schoolservicespic.jpg",
   },
 ];
 
@@ -17,8 +17,12 @@ const ServiceCard = ({ title, img }) => {
   return (
     <div className="w-64 h-auto bg-white shadow-lg rounded-3xl overflow-hidden transform transition-all duration-500 hover:scale-105 hover:shadow-2xl flex flex-col items-center">
       {/* Image Section */}
-      <div className="bg-gray-200 flex items-center justify-center w-full py-8 rounded-t-3xl">
-        <img src={img} alt={title} className="w-40 h-40 object-contain transition-transform duration-500 hover:scale-110" />
+      <div className="w-full h-48">
+        <img
+          src={img}
+          alt={title}
+          className="w-full h-full object-cover"
+        />
       </div>
 
       {/* Text Below Image */}
@@ -28,6 +32,7 @@ const ServiceCard = ({ title, img }) => {
     </div>
   );
 };
+
 
 const ServicesSection = () => {
   return (
