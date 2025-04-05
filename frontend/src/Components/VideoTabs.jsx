@@ -14,7 +14,7 @@ const videoData = [
     videoUrl: "https://www.youtube.com/embed/abc456",
   },
   {
-    title: "Learn how Outschool works",
+    title: "Learn how Insighte works",
     description:
       "Discover how Outschool connects passionate teachers with eager learners worldwide.",
     videoUrl: "https://www.youtube.com/embed/def789",
@@ -28,7 +28,7 @@ const VideoTabs = () => {
     <div className="h-screen w-full bg-gradient-to-r from-pink-300 via-purple-400 to-pink-300 flex flex-col justify-center items-center px-6">
       {/* Title */}
       <h2 className="text-4xl font-bold text-center text-white drop-shadow-lg mb-12">
-        Outschool in Action
+        Insighte in Action
       </h2>
 
       <div className="max-w-7xl w-full flex flex-col md:flex-row gap-8 items-start">

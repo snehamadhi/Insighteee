@@ -2,7 +2,7 @@ import { motion } from "framer-motion"; // Import motion
 
 const HeroSection = () => {
   return (
-    <section className="relative flex items-center justify-between px-20 py-24 
+    <section className="relative flex items-center justify-between px-20 py-40
       bg-gradient-to-r from-pink-100 via-purple-300 to-pink-100 
       animate-gradientMove shadow-lg">
       

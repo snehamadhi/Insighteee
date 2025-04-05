@@ -1,11 +1,11 @@
 const services = [
   {
     title: "Homecare",
-    img: "https://via.placeholder.com/150",
+    img: "/assests/homecare.jpg",
   },
   {
     title: "Counselling",
-    img: "https://via.placeholder.com/150",
+    img: "",
   },
   {
     title: "School Services",
@@ -31,7 +31,7 @@ const ServiceCard = ({ title, img }) => {
 
 const ServicesSection = () => {
   return (
-    <section className="relative w-full px-16 py-20 bg-gray-100 ">
+    <section className="relative w-full px-16 py-40 bg-gray-100 ">
       <h2 className="text-4xl font-bold text-gray-800 text-center mb-10">We Serve Your Every Need</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-16 place-items-center">
         {services.map((service, index) => (

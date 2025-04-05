@@ -2,66 +2,44 @@ import React from "react";
 
 const teachers = [
   {
-    name: "Julianne Lee, BEd (primary/junior teacher)",
+    name: "ABHIRAM GOOTY",
     title: "Literacy & Math Tutor (Dyslexia, Dyscalculia)",
-    image: "path-to-image-1.jpg",
+    image: "/assests/abhi.jpeg",
   },
   {
     name: "Mrs. Rachel",
     title: "M.S. Ed, Experienced Teacher, World Traveler, and...",
-    image: "path-to-image-2.jpg",
+    image: "/assets/image2.jpeg",
     link: "#",
   },
   {
     name: "Teacher Tom Bickmore",
     title: "Your Rocket Science, STEM, & Historic Leadership",
-    image: "path-to-image-3.jpg",
+    image: "/assets/image3.jpeg",
   },
   {
     name: "April Hutcheson (Ms. April)",
     title: "Academic meets Creative: An educator of many layers",
-    image: "path-to-image-4.jpg",
+    image: "/assets/image4.jpeg",
   },
 ];
 
 const TeacherCards = () => {
   return (
-    <div className="text-center py-16 px-8 bg-gradient-to-r from-pink-200 via-purple-300 to pink-200">
-      {/* Section Title */}
-      <h2 className="text-4xl font-bold mb-12 text-white drop-shadow-lg">
-        200+ Experienced Teachers
-      </h2>
-
-      {/* Cards Container */}
+    <div className="text-center py-20 px-6 bg-gradient-to-r from-pink-200 via-purple-300 to-pink-200">
+      <h2 className="text-4xl font-bold mb-14 text-gray-900 drop-shadow-sm">200+ Experienced Teachers</h2>
       <div className="flex flex-wrap justify-center gap-10">
         {teachers.map((teacher, index) => (
-          <div
-            key={index}
-            className="w-80 bg-white shadow-2xl rounded-xl overflow-hidden p-6 text-center transition-transform transform hover:scale-105 hover:shadow-2xl"
-          >
-            {/* Teacher Image */}
-            <div className="relative mx-auto w-32 h-32">
-              <img
-                src={teacher.image}
-                alt={teacher.name}
-                className="w-full h-full rounded-full object-cover shadow-md"
-              />
+          <div key={index} className="w-72 bg-white shadow-xl rounded-2xl overflow-hidden p-6 text-center hover:scale-105 transition-transform duration-300">
+            <div className="mx-auto w-36 h-36 rounded-full overflow-hidden border-4 border-purple-200 shadow-md">
+              <img src={teacher.image} alt={teacher.name} className="w-full h-full object-cover" />
             </div>
-
-            {/* Teacher Info */}
-            <div className="mt-6">
-              <h3 className="text-xl font-semibold text-gray-900">
-                {teacher.name}
-              </h3>
+            <div className="mt-5">
+              <h3 className="text-lg font-semibold text-gray-800 leading-tight">{teacher.name}</h3>
               {teacher.link ? (
-                <a
-                  href={teacher.link}
-                  className="text-blue-600 text-lg font-medium hover:underline"
-                >
-                  {teacher.title}
-                </a>
+                <a href={teacher.link} className="text-purple-600 text-sm mt-1 inline-block hover:underline">{teacher.title}</a>
               ) : (
-                <p className="text-gray-600 text-lg">{teacher.title}</p>
+                <p className="text-gray-600 text-sm mt-1">{teacher.title}</p>
               )}
             </div>
           </div>

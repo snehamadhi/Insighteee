@@ -3,35 +3,43 @@ import { useRef } from "react";
 
 const articles = [
   {
-    title: "",
-    author: "Outschool Staff",
-    img: "https://via.placeholder.com/300",
+    title: "How to Help Children Cope with Stress",
+    author: "Insighte Staff",
+    img: "/assests/articleimg4.jpeg",
     link: "#",
   },
   {
-    title: "",
-    author: "Outschool Staff",
-    img: "https://via.placeholder.com/300",
+    title: "The Power of Mindfulness in Child Development",
+    author: "Insighte Staff",
+    img: "/assests/articleimg2.jpeg",
     link: "#",
   },
   {
-    title: "",
-    author: "Outschool Staff",
-    img: "https://via.placeholder.com/300",
+    title: "Supporting Kids with Learning Differences",
+    author: "Insighte Staff",
+    img: "/assests/articleimg3.jpeg",
     link: "#",
   },
   {
-    title: "",
-    author: "Outschool Staff",
-    img: "https://via.placeholder.com/300",
+    title: "Creating a Calm Environment at Home",
+    author: "Insighte Staff",
+    img: "/assests/articleimg1.jpeg",
     link: "#",
   },
 ];
 
+   
+
 const ArticleCard = ({ title, author, img, link }) => {
   return (
     <div className="min-w-[280px] md:min-w-[350px] bg-white shadow-lg rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105">
-      <img src={img} alt={title} className="w-full h-40 object-cover" />
+      <img
+  src={img}
+  alt={title}
+  className="w-full h-48 object-contain bg-white rounded-t-xl"
+/>
+
+
       <div className="p-4">
         <p className="text-sm text-gray-600 font-medium">{author}</p>
         <h3 className="text-lg font-semibold text-gray-900 mt-2 line-clamp-2">{title}</h3>
