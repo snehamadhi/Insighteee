@@ -1,13 +1,16 @@
-import Home from "./Pages/Home";
-import "./style.css"; 
-
+import React from "react";
+import "./style.css";
+import About from "./Pages/About";
 
 function App() {
   return (
-   
-   <Home />
-   
+    <div>
+      
+      <About />
+      
+    </div>
   );
 }
 
 export default App;
+
