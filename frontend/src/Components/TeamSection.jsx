@@ -38,10 +38,19 @@ const TeamSection = () => {
       email: "mailto:aarav@example.com",
       profile: "#",
     },
+    {
+      name: "Allinclusive Foundation",
+      role: "Supported By",
+      image: "/allinclusive.jpg",
+      description:
+        "Allinclusive Foundation is a sister concern of Insighte whose Board serves as advisors for Insighte in facilitating inclusion.",
+      email: "mailto:foundation@example.com",
+      profile: "#",
+    },
   ];
 
   return (
-    <section className="py-20 bg-white px-6 md:px-16">
+    <section className="py-20 bg-gradient-to-b from-white to-[#f0f4ff] px-6 md:px-16">
       <div className="max-w-7xl mx-auto text-center mb-16">
         <h2 className="text-4xl md:text-5xl font-extrabold text-[#1f1147] mb-3">
           Meet Our Team
@@ -51,36 +60,36 @@ const TeamSection = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-4 justify-center">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 xl:gap-6 justify-center">
         {team.map((member, index) => (
           <div
             key={index}
-            className="bg-white border border-gray-200 rounded-3xl p-8 shadow-lg flex flex-col items-center text-center hover:shadow-2xl transition-shadow duration-300"
+            className="bg-white border border-gray-100 rounded-2xl p-6 shadow-xl flex flex-col items-center text-center hover:shadow-2xl transition-shadow duration-300 hover:-translate-y-1 transform"
           >
             <img
               src={member.image}
               alt={member.name}
-              className="w-28 h-28 rounded-full object-cover mb-6"
+              className="w-24 h-24 rounded-full object-cover mb-4 shadow-sm border-4 border-white"
             />
-            <h3 className="text-xl font-bold text-[#1f1147] mb-1">
+            <h3 className="text-lg font-bold text-[#1f1147] mb-1">
               {member.name}
             </h3>
-            <p className="uppercase text-sm text-gray-500 mb-4 tracking-wide">
+            <p className="uppercase text-xs text-[#7e7e7e] mb-3 tracking-wider">
               {member.role}
             </p>
-            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+            <p className="text-sm text-gray-600 mb-5 leading-relaxed px-2">
               {member.description}
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               <a
                 href={member.email}
-                className="bg-[#3d56f0] hover:bg-[#2b3ec7] text-white py-2 px-5 rounded-full text-sm font-semibold"
+                className="bg-[#3d56f0] hover:bg-[#2b3ec7] text-white py-2 px-4 rounded-full text-sm font-medium shadow"
               >
                 Email
               </a>
               <a
                 href={member.profile}
-                className="bg-gray-200 hover:bg-gray-300 text-[#1f1147] py-2 px-5 rounded-full text-sm font-semibold"
+                className="bg-gray-100 hover:bg-gray-200 text-[#1f1147] py-2 px-4 rounded-full text-sm font-medium shadow"
               >
                 View Profile
               </a>
