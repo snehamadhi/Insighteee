@@ -4,6 +4,7 @@ import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Blog from "./Pages/Blog";
 import Homecare from "./Pages/Homecare";
+import ShadowTeaching from "./Pages/ShadowTeaching";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <About/>
       <Blog />
       <Homecare/>
+      <ShadowTeaching/>
     </div>
   );
 }
