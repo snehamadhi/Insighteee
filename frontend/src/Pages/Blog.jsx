@@ -1,5 +1,6 @@
 import React from "react";
 import BlogPage from "../Components/Blogpage";
+import Footer from "../Components/Footer";
 
 
 
@@ -13,6 +14,7 @@ const Blog = () => {
         <div>
           
           <BlogPage/>
+          <Footer/>
         </div>
       );
     };
