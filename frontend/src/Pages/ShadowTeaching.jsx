@@ -1,17 +1,12 @@
 import React from "react";
-import {
-  ShadowTeacherSection,
-  SupportFeaturesSection,
-  SupportInfoSection
-} from "../Components/Shadowteachingsec";
+import ShadowTeachingSec from "../Components/Shadowteachingsec";
+import Footer from "../Components/Footer";
 
 const ShadowTeaching = () => {
   return (
     <div>
-      <ShadowTeacherSection />
-      <SupportFeaturesSection />
-      <SupportInfoSection />
-
+      <ShadowTeachingSec />
+      <Footer/>
     </div>
   );
 };
