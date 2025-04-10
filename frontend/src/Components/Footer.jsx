@@ -15,13 +15,13 @@ export default function Footer() {
       </nav>
 
       <div className="flex space-x-4 mb-6">
-        <a href="#" className="p-2 bg-gray-200 rounded-full hover:bg-gray-400 transition duration-300">
+        <a href="https://m.facebook.com/people/Insighte-Childcare/100083033777192/" className="p-2 bg-gray-200 rounded-full hover:bg-gray-400 transition duration-300">
           <FaFacebookF className="text-[#131A2A] text-lg" />
         </a>
-        <a href="#" className="p-2 bg-gray-200 rounded-full hover:bg-gray-400 transition duration-300">
+        <a href="https://www.instagram.com/insighte.childcare?igsh=MWE0aGNsY3I2eGxuaQ==" className="p-2 bg-gray-200 rounded-full hover:bg-gray-400 transition duration-300">
           <FaInstagram className="text-[#131A2A] text-lg" />
         </a>
-        <a href="#" className="p-2 bg-gray-200 rounded-full hover:bg-gray-400 transition duration-300">
+        <a href="https://www.linkedin.com/company/insighte/"className="p-2 bg-gray-200 rounded-full hover:bg-gray-400 transition duration-300">
           <FaLinkedin className="text-[#131A2A] text-lg" />
         </a>
       </div>
