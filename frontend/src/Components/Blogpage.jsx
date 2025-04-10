@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 
 const BlogPage = () => {
+  console.log("✅ BlogPage component loaded");
+
   const [query, setQuery] = useState("");
 
   const handleSearch = () => {
@@ -14,85 +16,85 @@ const BlogPage = () => {
       title: "How to Choose the Best Counselor for Your Child’s Needs",
       author: "Ishani Nayak",
       date: "April 3, 2025",
-      image: "https://images.unsplash.com/photo-children-talking",
-      link: "https://yourdomain.com/blogs/counselor-for-child"
+      // image: "https://images.unsplash.com/photo-children-talking",
+      // link: "https://yourdomain.com/blogs/counselor-for-child"
     },
     {
       title: "Managing Anxiety in Children: Helping Your Child Find Calm",
       author: "Sejal P Sajeev",
       date: "April 3, 2025",
-      image: "https://images.unsplash.com/photo-anxious-child",
-      link: "https://yourdomain.com/blogs/managing-anxiety"
+      // image: "https://images.unsplash.com/photo-anxious-child",
+      // link: "https://yourdomain.com/blogs/managing-anxiety"
     },
     {
       title: "Understanding Autism: A Parent’s Guide to Support and Care",
       author: "Ritika Sharma",
       date: "April 2, 2025",
-      image: "https://images.unsplash.com/photo-autism-guide",
-      link: "https://yourdomain.com/blogs/understanding-autism"
+      // image: "https://images.unsplash.com/photo-autism-guide",
+      // link: "https://yourdomain.com/blogs/understanding-autism"
     },
     {
       title: "Empowering Neurodivergent Kids Through Positive Parenting",
       author: "Rahul Mehta",
       date: "April 1, 2025",
-      image: "https://images.unsplash.com/photo-positive-parenting",
-      link: "https://yourdomain.com/blogs/positive-parenting"
+      // image: "https://images.unsplash.com/photo-positive-parenting",
+      // link: "https://yourdomain.com/blogs/positive-parenting"
     },
     {
       title: "Routine and Structure for Children with ADHD",
       author: "Ananya Roy",
       date: "March 30, 2025",
-      image: "https://images.unsplash.com/photo-adhd-routine",
-      link: "https://yourdomain.com/blogs/adhd-routine"
-    },
+      // image: "https://images.unsplash.com/photo-adhd-routine",
+    //   link: "https://yourdomain.com/blogs/adhd-routine"
+     },
     {
       title: "Navigating Sensory Sensitivities at Home and School",
       author: "Vikram Patel",
       date: "March 28, 2025",
-      image: "https://images.unsplash.com/photo-sensory-home-school",
-      link: "https://yourdomain.com/blogs/sensory-sensitivities"
+      // image: "https://images.unsplash.com/photo-sensory-home-school",
+      // link: "https://yourdomain.com/blogs/sensory-sensitivities"
     },
     {
       title: "Supporting Emotional Regulation in Neurodivergent Kids",
       author: "Divya Kulkarni",
       date: "March 27, 2025",
-      image: "https://images.unsplash.com/photo-emotional-regulation",
-      link: "https://yourdomain.com/blogs/emotional-regulation"
+      // image: "https://images.unsplash.com/photo-emotional-regulation",
+      // link: "https://yourdomain.com/blogs/emotional-regulation"
     },
     {
       title: "Creating Inclusive Classrooms for All Learners",
       author: "Nikhil Arora",
       date: "March 25, 2025",
-      image: "https://images.unsplash.com/photo-inclusive-classroom",
-      link: "https://yourdomain.com/blogs/inclusive-classroom"
+      // image: "https://images.unsplash.com/photo-inclusive-classroom",
+      // link: "https://yourdomain.com/blogs/inclusive-classroom"
     },
     {
       title: "Therapies and Interventions: What Works Best?",
       author: "Pooja Singh",
       date: "March 22, 2025",
-      image: "https://images.unsplash.com/photo-therapies-intervention",
-      link: "https://yourdomain.com/blogs/therapies-interventions"
+      // image: "https://images.unsplash.com/photo-therapies-intervention",
+      // link: "https://yourdomain.com/blogs/therapies-interventions"
     },
     {
       title: "Balancing Screen Time for Neurodivergent Children",
       author: "Arjun Desai",
       date: "March 20, 2025",
-      image: "https://images.unsplash.com/photo-screen-time",
-      link: "https://yourdomain.com/blogs/screen-time-balance"
+      // image: "https://images.unsplash.com/photo-screen-time",
+      // link: "https://yourdomain.com/blogs/screen-time-balance"
     },
     {
       title: "Helping Your Child Thrive in Social Settings",
       author: "Neha Kapoor",
       date: "March 18, 2025",
-      image: "https://images.unsplash.com/photo-social-skills",
-      link: "https://yourdomain.com/blogs/social-skills"
+      // image: "https://images.unsplash.com/photo-social-skills",
+      // link: "https://yourdomain.com/blogs/social-skills"
     },
     {
       title: "Developing Communication Skills in Neurodivergent Children",
       author: "Rohan Das",
       date: "March 15, 2025",
-      image: "https://images.unsplash.com/photo-communication-skills",
-      link: "https://yourdomain.com/blogs/communication-skills"
+      // image: "https://images.unsplash.com/photo-communication-skills",
+      // link: "https://yourdomain.com/blogs/communication-skills"
     }
   ];
 
