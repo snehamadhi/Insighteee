@@ -12,14 +12,13 @@ function App() {
   return (
     <div className="App">
       <Navbar/>
-
       <Routes>
       <Route path="/" element={<Home/>} />
       <Route path="/about" element={<About/>} />
-      <Blog />
-      <Homecare/>
-      <ShadowTeaching/>
-      <Contacts/>
+      <Route path='/blog' element={<Blog />}/>
+      <Route path='/homecare' element={<Homecare />}/>
+      <Route path='/shadow-teaching' element={<ShadowTeaching />}/>
+      <Route path ='/contact-us' element={<Contacts />}/>
       </Routes>
     </div>
   );

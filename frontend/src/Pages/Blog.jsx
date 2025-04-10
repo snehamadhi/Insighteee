@@ -3,16 +3,9 @@ import BlogPage from "../Components/Blogpage";
 import Footer from "../Components/Footer";
 
 
-
-
-
-
-
-
 const Blog = () => {
     return (
         <div>
-          
           <BlogPage/>
           <Footer/>
         </div>

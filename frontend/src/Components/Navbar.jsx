@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import {Link} from 'react-router-dom';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -24,9 +25,9 @@ const Navbar = () => {
 
             {/* Navigation Links */}
             <div className="flex items-center space-x-10 text-gray-700">
-                <a href="#home" className="text-sm hover:text-purple-700 transition duration-300">HOME</a>
-                <a href="#about-us" className="text-sm hover:text-purple-700 transition duration-300">ABOUT</a>
-                <a href="#about-us" className="text-sm hover:text-purple-700 transition duration-300">BLOGS</a>
+                <Link to='/' className="text-sm hover:text-purple-700 transition duration-300">HOME</Link>
+                <Link to='/about' className="text-sm hover:text-purple-700 transition duration-300">ABOUT</Link>
+                <Link to='/blogs' className="text-sm hover:text-purple-700 transition duration-300">BLOGS</Link>
 
                 {/* Services Dropdown */}
                 <div className="relative dropdown">
@@ -39,13 +40,13 @@ const Navbar = () => {
 
                     {/* Dropdown Menu */}
                     <div className={`absolute top-full left-0 mt-2 w-48 bg-white text-black rounded-lg shadow-lg z-50 transition-all duration-200 ease-in-out ${isOpen ? "opacity-100 scale-100" : "opacity-0 scale-95 hidden"}`}>
-                        <a href="#homecare" className="block px-4 py-2 hover:bg-gray-200 text-sm">Homecare</a>
-                        <a href="#shadow-teaching" className="block px-4 py-2 hover:bg-gray-200 text-sm">Shadow Teaching</a>
-                        <a href="#counselling" className="block px-4 py-2 hover:bg-gray-200 text-sm">Counselling</a>
+                        <Link to='/homecare' className="block px-4 py-2 hover:bg-gray-200 text-sm">Homecare</Link>
+                        <Link to='/shadow-teaching' className="block px-4 py-2 hover:bg-gray-200 text-sm">Shadow Teaching</Link>
+                        <Link to='/counselling' className="block px-4 py-2 hover:bg-gray-200 text-sm">Counselling</Link>
                     </div>
                 </div>
 
-                <a href="#contact-us" className="text-sm hover:text-purple-700 transition duration-300">CONTACT US</a>
+                <Link to='contact-us' className="text-sm hover:text-purple-700 transition duration-300">CONTACT US</Link>
             </div>
 
             {/* Book Appointment Button */}
