@@ -1,6 +1,6 @@
 import React from "react";
 
-const ChildcareExpertsSection = () => {
+const ChildcareExpertsSection = ({onViewAll}) => {
   const experts = [
     {
       name: "Praneesha Preman T",
@@ -98,12 +98,12 @@ const ChildcareExpertsSection = () => {
       </div>
 
       <div className="text-center mt-16">
-        <a
-          href="/our-experts"
+        <button
+        onClick={onViewAll}
           className="inline-block px-10 py-3 bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white rounded-full text-sm font-semibold shadow-lg transition duration-300"
         >
           View All Experts
-        </a>
+        </button>
       </div>
     </section>
   );
