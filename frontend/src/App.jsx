@@ -8,6 +8,7 @@ import Homecare from "./Pages/Homecare";
 import ShadowTeaching from "./Pages/ShadowTeaching";
 import Contacts from "./Pages/Contacts";
 import Navbar from "./Components/Navbar";
+import Counselling from "./Pages/Counselling";
 
 function App() {
   return (
@@ -20,6 +21,8 @@ function App() {
       <Route path='/homecare' element={<Homecare />}/>
       <Route path='/shadow-teaching' element={<ShadowTeaching />}/>
       <Route path ='/contact-us' element={<Contacts />}/>
+      <Route path='/counselling' element={<Counselling/>}/>
+      
       </Routes>
     </div>
   );
