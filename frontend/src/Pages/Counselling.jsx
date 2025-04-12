@@ -1,8 +1,8 @@
 import React from 'react'
 import CounsellingHero from "../Components/CounsellingHero";
 import ProcedureCard from "../Components/ProcedureCard";
-import ProcedureCard2 from "../Components/ProcedureCard2";
-import ProcedureCard3 from "../Components/ProcedureCard3"; 
+// import ProcedureCard2 from "../Components/ProcedureCard2";
+// import ProcedureCard3 from "../Components/ProcedureCard3"; 
 
 
 const Counselling = () => {
@@ -10,8 +10,8 @@ const Counselling = () => {
     <div>
       <CounsellingHero/>
       <ProcedureCard/>
-      <ProcedureCard2/>
-      <ProcedureCard3/>
+      {/* <ProcedureCard2/>
+      <ProcedureCard3/> */}
     </div>
   )
 }
