@@ -69,6 +69,7 @@ const Dashboard = () => {
 
       <div className="flex-1 p-10 bg-gray-100 overflow-y-auto">
         <Routes>
+          {/* <Route path="home" element={<div>Welcome to your dashboard home</div>} /> */}
           <Route path="sessions" element={<div>Sessions Content</div>} />
           <Route path="attendance" element={<div>Attendance Content</div>} />
           <Route path="report" element={<div>Report Content</div>} />
