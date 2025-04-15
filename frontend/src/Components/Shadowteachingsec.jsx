@@ -1,5 +1,5 @@
 import React from "react";
-
+import {motion} from 'framer-motion';
 // --- Parents review testimonials ---
 const testimonials = [
   {
@@ -150,6 +150,46 @@ function InfoCard({ icon, title, description }) {
 export default function ShadowTeachingSec() {
   return (
     <>
+    <section className="bg-gradient-to-r from-[#f7ecfa] via-[#f0ddff] to-[#f7ecfa] py-56 px-6">
+  <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+    
+    {/* Text Content */}
+    <motion.div 
+      className="md:w-1/2 text-center md:text-left"
+      initial={{ opacity: 0, x: -50 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
+      <h1 className="text-5xl md:text-6xl lg:text-6xl font-bold text-gray-900 leading-tight">
+        Personalized <span className="bg-gradient-to-r from-[#cc66ff] to-[#9933ff] text-transparent bg-clip-text">Classroom Support</span> for Every Child
+      </h1>
+      <p className="text-lg text-gray-700 mt-6">
+        Our trained shadow teachers provide compassionate one-on-one assistance in classroom settings — helping children with learning or behavioral needs succeed at their own pace.
+      </p>
+      <button className="mt-8 bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-3 rounded-full shadow-lg hover:opacity-90 transition">
+        Book a Shadow Teacher
+      </button>
+    </motion.div>
+
+    {/* Illustration */}
+    <motion.div
+      className="md:w-1/2"
+      initial={{ opacity: 0, x: 50 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.8, delay: 0.4 }}
+    >
+      <img
+        src="/images/shadow-teacher-illustration.svg"
+        alt="Shadow teacher helping student in class"
+        className="w-full max-w-md mx-auto"
+      />
+    </motion.div>
+    
+  </div>
+</section>
+
+
+
       {/* Our Promise Section */}
       <section className="bg-gradient-to-br from-pink-100 via-purple-100 to-white py-20 px-6 text-center">
         <h2 className="text-4xl font-bold text-purple-900 mb-12">Our Promise</h2>
@@ -173,19 +213,6 @@ export default function ShadowTeachingSec() {
             <PricingCard key={index} {...plan} />
           ))}
         </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="bg-purple-100 py-16 px-6 text-center">
-        <h2 className="text-3xl sm:text-4xl font-bold text-purple-900 mb-4">
-          Get the Support Your Child Deserves
-        </h2>
-        <p className="text-lg text-gray-700 mb-6 max-w-2xl mx-auto">
-          Join hundreds of parents and schools who trust our shadow teachers to make inclusion a reality. Start your journey with us today.
-        </p>
-        <button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-full shadow-lg transition-all duration-300">
-          Contact Us
-        </button>
       </section>
 
       {/* Parents Review Section */}
@@ -222,6 +249,19 @@ export default function ShadowTeachingSec() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="bg-purple-100 py-16 px-6 text-center">
+        <h2 className="text-3xl sm:text-4xl font-bold text-purple-900 mb-4">
+          Get the Support Your Child Deserves
+        </h2>
+        <p className="text-lg text-gray-700 mb-6 max-w-2xl mx-auto">
+          Join hundreds of parents and schools who trust our shadow teachers to make inclusion a reality. Start your journey with us today.
+        </p>
+        <button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-full shadow-lg transition-all duration-300">
+          Contact Us
+        </button>
       </section>
     </>
   );
