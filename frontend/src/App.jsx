@@ -9,6 +9,8 @@ import ShadowTeaching from "./Pages/ShadowTeaching";
 import Contacts from "./Pages/Contacts";
 import Navbar from "./Components/Navbar";
 import Counselling from "./Pages/Counselling";
+import AppForm from "./Pages/AppForm";
+// import Counselors from "./Pages/Counselors";
 
 function App() {
   return (
@@ -22,7 +24,8 @@ function App() {
       <Route path='/shadow-teaching' element={<ShadowTeaching />}/>
       <Route path ='/contact-us' element={<Contacts />}/>
       <Route path='/counselling' element={<Counselling/>}/>
-      
+      {/* <Route path='/counselors' element={<Counselors/>}/> */}
+      <Route path='/appform' element={<AppForm/>}/>
       </Routes>
     </div>
   );

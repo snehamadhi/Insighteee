@@ -24,7 +24,7 @@ const AboutUs = () => {
         <div className="relative">
           <div className="rounded-xl bg-white/60 backdrop-blur-lg p-6 shadow-xl">
             <img
-              src="/illustration.png"
+              src="assests/aboutus.jpg"
               alt="About Us"
               className="w-full max-w-lg mx-auto rounded-lg"
             />

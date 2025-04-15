@@ -50,14 +50,15 @@ const OurJourney = () => {
         </div>
 
         {/* Right Image */}
-        <div className="relative rounded-xl overflow-hidden shadow-2xl transform hover:scale-[1.03] transition duration-500">
-          <img
-            src="/our-journey.jpg"
-            alt="Our Team"
-            className="w-full h-auto rounded-lg object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#d3bdf7]/30 to-transparent pointer-events-none"></div>
-        </div>
+        <div className="relative -mt-54 h-80 md:h-[24rem] rounded-xl overflow-hidden shadow-2xl transform hover:scale-[1.03] transition duration-500">
+  <img
+    src="/assests/ourjourney.png"
+    alt="Our Team"
+    className="w-full h-full object-cover object-top"
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-[#d3bdf7]/30 to-transparent pointer-events-none"></div>
+</div>
+
       </div>
     </section>
   );
