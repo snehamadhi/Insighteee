@@ -1,10 +1,66 @@
 import React from "react";
 
+const services = [
+  {
+    title: "Therapy @ Home",
+    subtitle: "Best Choice for working parents",
+    price: "1000",
+    unit: "hr",
+    features: [
+      "Child Psychologists, Behavior Therapists",
+      "School Readiness",
+      "Play Based Approach",
+      "TEACCH based",
+      "Monthly Smart Goals and IEP Reports",
+      "1 hour sessions",
+      "Pricing based on monthly package",
+      "Session prices may vary based on experience or no of sessions",
+      "Discounts on monthly plan and additional hour"
+    ],
+    bgColor: "bg-purple-100",
+    buttonColor: "bg-purple-600 hover:bg-purple-700 text-white"
+  },
+  {
+    title: "Special Ed @ Home",
+    subtitle: "Learn at HOME starts at",
+    price: "1000",
+    unit: "hr",
+    features: [
+      "Special Educators for Autism, ADHD, LD, Slow Learner etc",
+      "Lesson plans and personalized learning",
+      "Get monthly plans and get discounts",
+      "1 on 1 sessions",
+      "Remedial Learning and academic goals support",
+      "Pricing based on monthly package",
+      "Session prices may vary based on experience or no of sessions",
+      "Monthly goals and reports in app"
+    ],
+    bgColor: "bg-purple-200",
+    buttonColor: "bg-purple-600 hover:bg-purple-700 text-white"
+  },
+  {
+    title: "Child Counselling",
+    subtitle: "Get counselling support at home",
+    price: "1500",
+    unit: "hr",
+    features: [
+      "Counselling for children and teenagers at home",
+      "Child friendly and child rights based approach",
+      "Support for behavioral, academic, social and family problems",
+      "Privacy and Confidentiality",
+      "Parental Counselling available"
+    ],
+    bgColor: "bg-purple-300",
+    buttonColor: "bg-purple-700 hover:bg-purple-800 text-white",
+    isPopular: true
+  }
+];
+
 const ChildcareHeroPage = () => {
   return (
     <div className="bg-gradient-to-b from-pink-100 via-purple-100 to-pink-50 min-h-screen">
       {/* Hero Section */}
-      <div className="relative text-center py-36 px-8 bg-gradient-to-r from-pink-300 to-purple-400 rounded-b-[6rem] overflow-hidden shadow-2xl">
+      <div className="relative text-center py-60 px-8 bg-gradient-to-r from-pink-300 to-purple-400 rounded-b-[6rem] overflow-hidden shadow-2xl">
         <div className="max-w-4xl mx-auto relative z-10">
           <h1 className="text-6xl md:text-7xl font-extrabold text-white mb-8 leading-tight drop-shadow-2xl tracking-tight">
             Empowering Every <span className="text-yellow-200">Child</span>
@@ -19,7 +75,7 @@ const ChildcareHeroPage = () => {
       </div>
 
       {/* Benefits Section */}
-      <div className="max-w-7xl mx-auto py-20 px-6 grid md:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto py-30 px-6 grid md:grid-cols-3 gap-8">
         {[
           {
             icon: "🚗",
@@ -39,13 +95,13 @@ const ChildcareHeroPage = () => {
         ].map((card, i) => (
           <div
             key={i}
-            className="bg-white bg-opacity-50 backdrop-blur-md p-6 rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-purple-100"
+            className="bg-white bg-opacity-50 backdrop-blur-md p-20 rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-purple-100"
           >
-            <div className="text-3xl mb-2">{card.icon}</div>
-            <h3 className="text-lg font-bold text-purple-700 mb-2">
+            <div className="text-4xl mb-2">{card.icon}</div>
+            <h3 className="text-3xl font-bold text-purple-700 mb-2">
               {card.title}
             </h3>
-            <p className="text-gray-700 text-sm">{card.text}</p>
+            <p className="text-gray-700 text-lg">{card.text}</p>
           </div>
         ))}
       </div>
@@ -108,19 +164,50 @@ const ChildcareHeroPage = () => {
 
       {/* Pricing Section */}
       <div className="max-w-7xl mx-auto px-6 pt-20 pb-10">
-        <h2 className="text-4xl font-bold text-center text-purple-900 mb-2">
-          Transparent and Open Pricing
-        </h2>
-        <p className="text-center text-gray-600 mb-12">Always know what you'll pay.</p>
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Pricing Cards here (same as before) */}
+  <h2 className="text-4xl font-bold text-center text-purple-900 mb-2">
+    Transparent and Open Pricing
+  </h2>
+  <p className="text-center text-gray-600 mb-12">
+    Always know what you'll pay.
+  </p>
+
+  <div className="grid md:grid-cols-3 gap-8 bg-purple-50 p-6">
+    {services.map((service, index) => (
+      <div
+        key={index}
+        className={`w-full rounded-2xl shadow-xl p-6 ${service.bgColor} relative transform transition duration-300 hover:scale-105 hover:shadow-2xl flex flex-col justify-between`}
+      >
+        {service.isPopular && (
+          <div className="absolute -top-3 -right-3 bg-white text-purple-700 font-semibold text-sm px-3 py-1 rounded-full shadow">
+            ★ Most Popular
+          </div>
+        )}
+        <div>
+          <h2 className="text-2xl font-bold text-purple-800 mb-1">{service.title}</h2>
+          <p className="text-sm text-purple-700 mb-4">{service.subtitle}</p>
+          <div className="text-3xl font-bold text-purple-900 mb-4">
+            ₹{service.price}{" "}
+            <span className="text-lg font-normal">/{service.unit}</span>
+          </div>
+          <ul className="list-disc list-inside text-sm text-purple-800 space-y-1 mb-6">
+            {service.features.map((feature, i) => (
+              <li key={i}>{feature}</li>
+            ))}
+          </ul>
         </div>
+        <button className={`font-semibold py-2 px-4 rounded ${service.buttonColor}`}>
+          Enquire Now
+        </button>
       </div>
+    ))}
+  </div>
+</div>
+
 
       {/* FAQ Section */}
-      <div className="max-w-6xl mx-auto px-6 pt-10 pb-20">
+      <div className="max-w-6xl mx-auto py-30 px-6 pt-10 pb-20">
         <h2 className="text-3xl font-bold text-purple-900 mb-10">
-          Our most common <span className="block">asked questions.</span>
+          Commonly <span className="block">asked questions.</span>
         </h2>
         <div className="grid md:grid-cols-2 gap-10 text-gray-700">
           {[

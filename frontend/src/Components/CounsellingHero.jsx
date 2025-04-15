@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function SafeSpaceSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-tr from-pink-50 via-white to-purple-100 py-28 px-6 md:px-20">
+    <section className="relative w-full overflow-hidden bg-gradient-to-tr from-pink-50 via-white to-purple-100 py-60 px-6 md:px-20">
 
       {/* Floating blurred blobs */}
       <div className="absolute w-[400px] h-[400px] bg-pink-300/30 rounded-full top-[-150px] left-[-100px] blur-3xl z-0" />

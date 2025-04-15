@@ -2,7 +2,7 @@ import React from "react";
 
 export default function Contacts() {
   return (
-    <section className="bg-gradient-to-br from-gray-100 to-gray-200 py-20 px-6">
+    <section className="bg-gradient-to-br from-gray-100 to-gray-200 py-30 px-6">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         {/* Left: Contact Info & Map */}
         <div className="space-y-6">

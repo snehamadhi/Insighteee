@@ -1,28 +1,29 @@
 import React from "react";
-// Parents review testimoninal
+
+// --- Parents review testimonials ---
 const testimonials = [
-    {
-      icon: "🤲",
-      text: "Maheenaaz has a very sweet disposition and is quite punctual, patient and assertive. She has built a great rapport with Shlok and is able to keep him engaged for the duration of the class. He looks forward to his sessions with her. We have also noticed improvements in Shlok since Maheenaaz started her sessions with him – he is more verbal and communicates more with us. She takes the effort to discuss activities forecasted for the month, development plan and milestones achieved at the end of the month. We are glad to have engaged her for Shlok.",
-      name: "Gayathri Mohanty",
-      role: "Mother",
-      image: "https://i.imgur.com/2yAfogF.png", // Replace with actual image if needed
-    },
-    {
-      icon: "🫶",
-      text: "My son was diagnosed with a milder form of ADD (Attention Deficit Disorder). In the process of searching for and hiring a Special Educator to support and settle my son in the initial year of school in Middle Years. The service has led to many fruitful conversations and positive outcomes for my child. The position required constant interaction not only with the child and the parent but with teachers and classmates, as well as the ability to liaise between the parent and school staff.",
-      name: "Yasmin",
-      role: "Mother",
-      image: "https://i.imgur.com/yNBL8HY.png",
-    },
-    {
-      icon: "😊🥹🌈",
-      text: "I’m very happy that I chose Insighte. I was at first very hesitant to hire a shadow teacher as I was worried if my daughter would become dependent on the teacher completely and not learn to be independent, but I love the way Chitra works with my child. She knows where to draw the line. She not only helps her in her online classes, but also guides her how to be independent. She clearly knows where to help and where to stay away and give my child a chance to explore it herself.",
-      name: "Divya",
-      role: "Mother",
-      image: "https://i.imgur.com/WHo5V8x.png",
-    },
-  ];
+  {
+    icon: "🤲",
+    text: "Maheenaaz has a very sweet disposition and is quite punctual, patient and assertive. She has built a great rapport with Shlok and is able to keep him engaged for the duration of the class. He looks forward to his sessions with her. We have also noticed improvements in Shlok since Maheenaaz started her sessions with him – he is more verbal and communicates more with us. She takes the effort to discuss activities forecasted for the month, development plan and milestones achieved at the end of the month. We are glad to have engaged her for Shlok.",
+    name: "Gayathri Mohanty",
+    role: "Mother",
+    image: "https://i.imgur.com/2yAfogF.png",
+  },
+  {
+    icon: "🫶",
+    text: "My son was diagnosed with a milder form of ADD (Attention Deficit Disorder). In the process of searching for and hiring a Special Educator to support and settle my son in the initial year of school in Middle Years. The service has led to many fruitful conversations and positive outcomes for my child. The position required constant interaction not only with the child and the parent but with teachers and classmates, as well as the ability to liaise between the parent and school staff.",
+    name: "Yasmin",
+    role: "Mother",
+    image: "https://i.imgur.com/yNBL8HY.png",
+  },
+  {
+    icon: "😊🥹🌈",
+    text: "I’m very happy that I chose Insighte. I was at first very hesitant to hire a shadow teacher as I was worried if my daughter would become dependent on the teacher completely and not learn to be independent, but I love the way Chitra works with my child. She knows where to draw the line. She not only helps her in her online classes, but also guides her how to be independent. She clearly knows where to help and where to stay away and give my child a chance to explore it herself.",
+    name: "Divya",
+    role: "Mother",
+    image: "https://i.imgur.com/WHo5V8x.png",
+  },
+];
 
 // --- Pricing Plans Data ---
 const pricingPlans = [
@@ -31,22 +32,22 @@ const pricingPlans = [
     price: "1200",
     unit: "day",
     bgColor: "bg-pink-300",
-    icon: "👩‍🏫",
+    // icon: "👩‍🏫",
     features: [
       "Experienced Shadow teachers with Behavioral Therapy, TEACCH and School Inclusion Trainings",
       "Ideal for children with high needs in Autism, ADHD, LD, Developmental delay etc",
       "Psychology/Special Ed/MSW professionals",
       "Daily reports, year round supervision",
       "Full day school – Mon to Friday",
-      "Full day school – Mon to Friday, Billed for 30 days"
-    ]
+      "Full day school – Mon to Friday, Billed for 30 days",
+    ],
   },
   {
     title: "School Shadow Teacher",
     price: "850",
     unit: "day",
     bgColor: "bg-purple-300",
-    icon: "👧",
+    // icon: "👧",
     features: [
       "Ideal for children with Autism, ADHD, LD",
       "Develops independence and classroom integration",
@@ -54,25 +55,25 @@ const pricingPlans = [
       "Supports behavioral, academic and social goals",
       "Daily reports, year round supervision and training",
       "3 hours, 5 days a week. Billed monthly for 30 days",
-      "Additional hour @ Rs 3000 p.m"
-    ]
+      "Additional hour @ Rs 3000 p.m",
+    ],
   },
   {
     title: "School Shadow Teacher",
     price: "1000",
-    unit: "Day",
+    unit: "day",
     bgColor: "bg-pink-400",
+    // icon: "🧑‍🏫",
     popular: true,
-    icon: "🧑‍🏫",
     features: [
       "Ideal for children with Autism, ADHD, LD",
       "Psychology/Special Ed Professionals",
       "Develops independence and classroom integration",
       "Supports behavioral, academic and social goals",
       "Daily reports, year round supervision and training",
-      "5 days a week. Billed monthly for 30 days"
-    ]
-  }
+      "5 days a week. Billed monthly for 30 days",
+    ],
+  },
 ];
 
 // --- Our Promise Section Data ---
@@ -80,7 +81,7 @@ const promises = [
   {
     title: "Steady Paced Learning",
     description:
-      "Shadow teachers support students with behavioral, concerns or learning difficulties and make necessary accommodations for them in the class. They provide one-on-one assistance by Teaching the child at the Right Level.",
+      "Shadow teachers support students with behavioral concerns or learning difficulties and make necessary accommodations for them in the class. They provide one-on-one assistance by teaching the child at the right level.",
     icon: "🦒",
   },
   {
@@ -92,7 +93,7 @@ const promises = [
   {
     title: "Systemic Inclusion",
     description:
-      "A purpose of a shadow teacher is not only to assist your child in the process of Inclusion by working with him/her, but also to sensitize others about their needs and make them aware.",
+      "A purpose of a shadow teacher is not only to assist your child in the process of inclusion by working with him/her, but also to sensitize others about their needs and make them aware.",
     icon: "🖼️",
   },
   {
@@ -106,32 +107,29 @@ const promises = [
 // --- Components ---
 function PricingCard({ title, price, unit, features, bgColor, popular, icon }) {
   return (
-    <div className={`${bgColor} text-white rounded-3xl shadow-2xl overflow-hidden w-full sm:w-[300px] flex flex-col justify-between transition-transform duration-300 hover:scale-105`}>
+    <div
+      className={`w-full rounded-2xl shadow-xl p-6 ${bgColor} relative transform transition duration-300 hover:scale-105 hover:shadow-2xl flex flex-col justify-between`}
+    >
       {popular && (
-        <div className="bg-purple-500 text-sm font-semibold py-2 text-center text-white">
-          ⭐ Most Popular
+        <div className="absolute -top-3 -right-3 bg-white text-purple-700 font-semibold text-sm px-3 py-1 rounded-full shadow">
+          ★ Most Popular
         </div>
       )}
-      <div className="p-6">
-        <div className="text-6xl mb-4 text-center">{icon}</div>
-        <h3 className="text-xl font-bold mb-2 text-center">{title}</h3>
-        <p className="text-3xl font-extrabold text-center mb-6">
-          Rs {price} <span className="text-base font-medium">/{unit}</span>
-        </p>
-        <ul className="space-y-3 text-sm">
-          {features.map((feature, idx) => (
-            <li key={idx} className="flex items-start">
-              <span className="mr-2 text-xl">✔️</span>
-              <span>{feature}</span>
-            </li>
+      <div>
+        <div className="text-4xl mb-2">{icon}</div>
+        <h2 className="text-2xl font-bold text-purple-800 mb-1">{title}</h2>
+        <div className="text-3xl font-bold text-purple-900 mb-4">
+          ₹{price} <span className="text-lg font-normal">/{unit}</span>
+        </div>
+        <ul className="list-disc list-inside text-sm text-purple-800 space-y-1 mb-6">
+          {features.map((feature, i) => (
+            <li key={i}>{feature}</li>
           ))}
         </ul>
       </div>
-      <div className="p-4">
-        <button className="w-full bg-white text-black font-semibold py-2 rounded-full hover:bg-gray-200 transition-colors duration-300">
-          Enquire Now
-        </button>
-      </div>
+      <button className="bg-purple-600 text-white font-semibold py-2 px-4 rounded hover:bg-purple-700">
+        Enquire Now
+      </button>
     </div>
   );
 }
@@ -139,7 +137,7 @@ function PricingCard({ title, price, unit, features, bgColor, popular, icon }) {
 function InfoCard({ icon, title, description }) {
   return (
     <div className="flex items-start gap-4 bg-white shadow-md rounded-2xl p-6 text-left hover:shadow-lg transition-shadow duration-300">
-      <div className="text-4xl mr-4">{icon}</div>
+      <div className="text-4xl">{icon}</div>
       <div>
         <h3 className="text-xl font-semibold text-purple-900 mb-2">{title}</h3>
         <p className="text-gray-600 leading-relaxed">{description}</p>
@@ -170,7 +168,7 @@ export default function ShadowTeachingSec() {
         <p className="text-lg text-gray-600 mb-12">
           Always know what you’ll pay.
         </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {pricingPlans.map((plan, index) => (
             <PricingCard key={index} {...plan} />
           ))}
@@ -190,45 +188,41 @@ export default function ShadowTeachingSec() {
         </button>
       </section>
 
-    
- {/* ✅ Parents Review Section goes here! */}
- <section className="bg-white py-20 px-6 text-center">
-  <p className="uppercase tracking-wide text-sm text-gray-400 mb-2">
-    Client Review
-  </p>
-  <h2 className="text-4xl font-bold text-gray-900 mb-12">
-    Our parents vouch for us
-  </h2>
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto text-left">
-    {testimonials.map((review, index) => (
-      <div
-        key={index}
-        className="bg-purple-50 p-6 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between"
-      >
-        <div>
-          <div className="text-4xl mb-4">{review.icon}</div>
-          <p className="text-gray-700 mb-6 leading-relaxed italic relative">
-            <span className="before:content-['“'] before:text-3xl before:absolute before:-left-4 before:-top-2 before:text-purple-300" />
-            {review.text}
-            <span className="after:content-['”'] after:text-3xl after:-bottom-1 after:text-purple-300" />
-          </p>
+      {/* Parents Review Section */}
+      <section className="bg-white py-20 px-6 text-center">
+        <p className="uppercase tracking-wide text-sm text-gray-400 mb-2">
+          Client Review
+        </p>
+        <h2 className="text-4xl font-bold text-gray-900 mb-12">
+          Our parents vouch for us
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto text-left">
+          {testimonials.map((review, index) => (
+            <div
+              key={index}
+              className="bg-purple-50 p-6 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between"
+            >
+              <div>
+                <div className="text-4xl mb-4">{review.icon}</div>
+                <p className="text-gray-700 mb-6 leading-relaxed italic relative">
+                  “{review.text}”
+                </p>
+              </div>
+              <div className="flex items-center mt-auto pt-4 border-t border-gray-200">
+                <img
+                  src={review.image}
+                  alt={review.name}
+                  className="w-12 h-12 rounded-full object-cover mr-4 border-2 border-purple-300"
+                />
+                <div>
+                  <p className="font-semibold text-gray-900">{review.name}</p>
+                  <p className="text-sm text-purple-600">{review.role}</p>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="flex items-center mt-auto pt-4 border-t border-gray-200">
-          <img
-            src={review.image}
-            alt={review.name}
-            className="w-12 h-12 rounded-full object-cover mr-4 border-2 border-purple-300"
-          />
-          <div>
-            <p className="font-semibold text-gray-900">{review.name}</p>
-            <p className="text-sm text-purple-600">{review.role}</p>
-          </div>
-        </div>
-      </div>
-    ))}
-  </div>
-</section>
-</>
+      </section>
+    </>
   );
 }
-

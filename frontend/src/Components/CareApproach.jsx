@@ -3,7 +3,7 @@ import { HeartHandshake, Globe, Lightbulb } from "lucide-react";
 
 const CareApproach = () => {
   return (
-    <section className="py-24 px-6 md:px-20 bg-gradient-to-b from-white via-pink-50 to-purple-50 text-center text-purple-900">
+    <section className="py-44 px-6 md:px-20 bg-gradient-to-b from-white via-pink-50 to-purple-50 text-center text-purple-900">
       <div className="max-w-4xl mx-auto mb-16">
         <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">
           Our Approach to Care
