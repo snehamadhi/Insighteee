@@ -34,9 +34,9 @@ export default function SafeSpaceSection() {
             <button className="rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white px-8 py-3 font-semibold shadow-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
               Book a Session
             </button>
-            <button className="rounded-full border border-purple-300 text-purple-700 px-6 py-3 font-medium hover:bg-purple-50 transition-all duration-300">
+            {/* <button className="rounded-full border border-purple-300 text-purple-700 px-6 py-3 font-medium hover:bg-purple-50 transition-all duration-300">
               Learn More
-            </button>
+            </button> */}
           </div>
         </motion.div>
 
