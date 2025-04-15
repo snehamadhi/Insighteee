@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React from "react";
 
 const services = [
@@ -68,9 +69,12 @@ const ChildcareHeroPage = () => {
           <p className="text-xl md:text-2xl text-white mb-12 drop-shadow-md font-medium">
             Therapy, support, and special education delivered right to your home.
           </p>
+          <Link to='/appform'>
           <button className="bg-white text-pink-600 hover:bg-pink-200 hover:text-purple-700 font-semibold py-3 px-12 rounded-full shadow-xl transition duration-300 ease-in-out text-lg">
+          
             Book a Session
           </button>
+          </Link>
         </div>
       </div>
 

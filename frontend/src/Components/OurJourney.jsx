@@ -50,7 +50,7 @@ const OurJourney = () => {
         </div>
 
         {/* Right Image */}
-        <div className="relative -mt-54 h-80 md:h-[24rem] rounded-xl overflow-hidden shadow-2xl transform hover:scale-[1.03] transition duration-500">
+        <div className="relative -mt-52 h-80 md:h-[24rem] rounded-xl overflow-hidden shadow-2xl transform hover:scale-[1.03] transition duration-500">
   <img
     src="/assests/ourjourney.png"
     alt="Our Team"
