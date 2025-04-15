@@ -22,11 +22,15 @@ const AboutUs = () => {
 
         {/* Right Side Illustration */}
         <div className="relative">
-          <div className="rounded-xl bg-white/60 backdrop-blur-lg p-6 shadow-xl">
+          <div className="rounded-xl backdrop-blur-lg ">
             <img
+<<<<<<< HEAD
               src="assests/aboutus.jpg"
+=======
+              src="/assests/about.png"
+>>>>>>> 9b68cc1030090729766b4ed7d18807c15a9a82a6
               alt="About Us"
-              className="w-full max-w-lg mx-auto rounded-lg"
+              className="w-full max-w-7xl mx-auto rounded-lg"
             />
           </div>
           <div className="absolute -top-16 -left-16 w-40 h-40 bg-pink-200 opacity-40 blur-3xl rounded-full"></div>
