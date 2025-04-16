@@ -5,89 +5,90 @@ const MoreChildcareExpertsSection = () => {
 
   const experts = [
     {
-      name: "Aabharna Sudekar",
-      role: "Asst Child Psychologist",
-      image: "/aabharna.jpg",
-      description:
-        "Aabharna has worked as an Assistant Professor in Psychology for the past 15 years. Being a parent of two adolescent boys, and having worked in colleges, she firmly believes that every child is unique and has to be nurtured for who he or she is.",
-    },
-    {
-      name: "Sirisha S R",
-      role: "Asst Child Psychologist",
-      image: "/sirisha.jpg",
-      description:
-        "Sirisha holds an MSc. degree in Counseling Psychology. She has organized workshops, providing mental health support and material to enhance the wellbeing of teachers and students–adolescents, young and older adults schools.",
-    },
-    {
-      name: "Thrisha Senthil",
-      role: "Asst Child Psychologist",
-      image: "/thrisha.jpg",
-      description:
-        "Thrisha holds a Master’s degree in Psychology. She strongly believes in creating a safe space for her children and is the biggest cheerleader of her children, celebrating and encouraging everything they do.",
-    },
-    {
-      name: "Sisca V Shaji",
-      role: "Asst Child Psychologist",
-      image: "/sisca.jpg",
-      description:
-        "Sisca is an ardent Psychologist, who has completed her Post Graduation in Clinical Psychology. She is dedicated to fostering a safe environment and working with each child to develop customized plans to improve their quality of life.",
-    },
-    {
-      name: "Karthika Suseelan",
-      role: "Asst Child Psychologist",
-      image: "/karthika.jpg",
-      description:
-        "Karthika holds a Master’s degree in Clinical Psychology. She has worked with children with special needs during her academic years. She strongly believes that each child is unique and talented in their own way, and the world needs all kinds of brains.",
-    },
-    {
-      name: "Reeba Shaji",
-      role: "Asst Child Psychologist",
-      image: "/reeba.jpg",
-      description:
-        "Reeba is a Master’s Graduate in Psychology. She has an eclectic approach that includes cognitive behavioral techniques with an eye toward how individuals can use their support system, resources, and newly learned skills to live the kind of life they envision for themselves.",
-    },
-    {
-      name: "Krishna Kanabar",
-      role: "Asst Child Psychologist",
-      image: "/krishna.jpg",
-      description:
-        "Krishna Kanabar is an Assistant Behavior Therapist with a Master’s degree in Applied Psychology. Childhood to her is an important part of life and that it should be filled with opportunities to be a child and enjoy the moment wholly.",
-    },
-    {
-      name: "Jithiya Prakash",
-      role: "Asst Child Psychologist",
-      image: "/jithiya.jpg",
-      description:
-        "Rintu pursued MSc in Applied Psychology. She has experience working with and training children with learning disabilities and is committed to reinforcing positive feelings and behaviors in children, thus helping children to lead healthier and happier lives.",
-    },
-    {
       name: "Chitra Shekar",
       role: "Child Psychologist",
-      image: "/chitra.jpg",
+      image: "/assests/chitrashekar.jpg",
       description:
         "Chitra has a masters in Psychology and advocates for the Mental Health and wellbeing of the child by giving voice to the child.",
     },
     {
       name: "Radhika Mapara",
       role: "Child Psychologist",
-      image: "/radhika.jpg",
+      image: "/assests/radhikamapara.jpg",
       description:
         "Radhika holds a Masters in Psychology and believes in working and integrating the work of all the stakeholders to implement Inclusion.",
     },
     {
       name: "Nikita Nath",
       role: "Child Psychologist",
-      image: "/nikita.jpg",
+      image: "/assests/nikithanath.jpg",
       description:
         "Nikita has a masters in Psychology. She believes in working with stakeholders while making behavior modifications for a child.",
     },
     {
       name: "Mahenaaz",
       role: "Child Psychologist",
-      image: "/mahenaaz.jpg",
+      image: "/assests/mahenaaz.jpg",
       description:
         "Mahenaaz holds a Masters in Psychology and follows a child friendly and holistic approach in her sessions.",
     },
+    {
+      name: "Aabharna Sudekar",
+      role: "Asst Child Psychologist",
+      image: "/assests/aabharna.png",
+      description:
+        "Aabharna has worked as an Assistant Professor in Psychology for the past 15 years. Being a parent of two adolescent boys, and having worked in colleges, she firmly believes that every child is unique and has to be nurtured for who he or she is.",
+    },
+    {
+      name: "Sirisha S R",
+      role: "Asst Child Psychologist",
+      image: "/assests/sirisha.png",
+      description:
+        "Sirisha holds an MSc. degree in Counseling Psychology. She has organized workshops, providing mental health support and material to enhance the wellbeing of teachers and students–adolescents, young and older adults schools.",
+    },
+    {
+      name: "Thrisha Senthil",
+      role: "Asst Child Psychologist",
+      image: "/assests/thrisha.png",
+      description:
+        "Thrisha holds a Master’s degree in Psychology. She strongly believes in creating a safe space for her children and is the biggest cheerleader of her children, celebrating and encouraging everything they do.",
+    },
+    {
+      name: "Sisca V Shaji",
+      role: "Asst Child Psychologist",
+      image: "/assests/sisca.png",
+      description:
+        "Sisca is an ardent Psychologist, who has completed her Post Graduation in Clinical Psychology. She is dedicated to fostering a safe environment and working with each child to develop customized plans to improve their quality of life.",
+    },
+    {
+      name: "Karthika Suseelan",
+      role: "Asst Child Psychologist",
+      image: "/assests/karthika.png",
+      description:
+        "Karthika holds a Master’s degree in Clinical Psychology. She has worked with children with special needs during her academic years. She strongly believes that each child is unique and talented in their own way, and the world needs all kinds of brains.",
+    },
+    {
+      name: "Reeba Shaji",
+      role: "Asst Child Psychologist",
+      image: "/assests/reeba.png",
+      description:
+        "Reeba is a Master’s Graduate in Psychology. She has an eclectic approach that includes cognitive behavioral techniques with an eye toward how individuals can use their support system, resources, and newly learned skills to live the kind of life they envision for themselves.",
+    },
+    {
+      name: "Krishna Kanabar",
+      role: "Asst Child Psychologist",
+      image: "/assests/krishna.png",
+      description:
+        "Krishna Kanabar is an Assistant Behavior Therapist with a Master’s degree in Applied Psychology. Childhood to her is an important part of life and that it should be filled with opportunities to be a child and enjoy the moment wholly.",
+    },
+    {
+      name: "Jithiya Prakash",
+      role: "Asst Child Psychologist",
+      image: "/assests/jithiya.png",
+      description:
+        "Rintu pursued MSc in Applied Psychology. She has experience working with and training children with learning disabilities and is committed to reinforcing positive feelings and behaviors in children, thus helping children to lead healthier and happier lives.",
+    },
+    
   ];
 
   const visibleExperts = showAll ? experts : experts.slice(0, 8);

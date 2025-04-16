@@ -5,56 +5,56 @@ const ChildcareExpertsSection = ({onViewAll}) => {
     {
       name: "Praneesha Preman T",
       role: "Child Psychologist",
-      image: "/praneesha.jpg",
+      image: "/assests/praneesha.jpg",
       description:
         "Praneesha holds a Masters in Psychology and her approach is focused on enhancing children's interpersonal skills and social relationships.",
     },
     {
       name: "Kavitha M",
       role: "Child Psychologist",
-      image: "/kavitha.jpg",
+      image: "/assests/kavitha.jpg",
       description:
         "Kavitha has a Masters in Psychology and her pioneering teaching methods are loved by the children she works with as they are combined with creativity and play to foster social skills.",
     },
     {
       name: "Rushali Chengappa",
       role: "Child Psychologist",
-      image: "/rushali.jpg",
+      image: "/assests/rushali.jpg",
       description:
         "Rushali holds a Masters in Psychology. Her work approach is based on using a multisensory approach for children with ADHD, Autism, Learning Disability at schools.",
     },
     {
       name: "Anusha Alva",
       role: "Child Psychologist",
-      image: "/anusha.jpg",
+      image: "/assests/anushaalva.jpg",
       description:
         "Anusha holds a Masters in Psychology and follows a child friendly and holistic approach in her sessions. She works with clients in building life skills that could help them thrive in life.",
     },
     {
       name: "Chitra Shekar",
       role: "Child Psychologist",
-      image: "/chitra.jpg",
+      image: "/assests/chitrashekar.jpg",
       description:
         "Chitra has a masters in Psychology and advocates for the Mental Health and wellbeing of the child by giving voice to the child.",
     },
     {
       name: "Radhika Mapara",
       role: "Child Psychologist",
-      image: "/radhika.jpg",
+      image: "/assests/radhikamapara.jpg",
       description:
         "Radhika holds a Masters in Psychology and believes in working and integrating the work of all the stakeholders to implement Inclusion.",
     },
     {
       name: "Nikita Nath",
       role: "Child Psychologist",
-      image: "/nikita.jpg",
+      image: "/assests/nikithanath.jpg",
       description:
         "Nikita has a masters in Psychology. She believes in working with stakeholders while making behavior modifications for a child.",
     },
     {
       name: "Mahenaaz",
       role: "Child Psychologist",
-      image: "/mahenaaz.jpg",
+      image: "/assests/mahenaaz.jpg",
       description:
         "Mahenaaz holds a Masters in Psychology and follows a child friendly and holistic approach in her sessions.",
     },
