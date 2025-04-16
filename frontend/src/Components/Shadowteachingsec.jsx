@@ -260,7 +260,7 @@ export default function ShadowTeachingSec() {
         <p className="text-lg text-gray-700 mb-6 max-w-2xl mx-auto">
           Join hundreds of parents and schools who trust our shadow teachers to make inclusion a reality. Start your journey with us today.
         </p>
-        <Link
+        
         <button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-full shadow-lg transition-all duration-300">
           Contact Us
         </button>
