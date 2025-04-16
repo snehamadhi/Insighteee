@@ -6,7 +6,7 @@ const testimonials = [
       "The flexibility of Outschool has been a game-changer. The instructors have a remarkable ability to make learning fun and interactive, keeping our child fully engaged throughout the lessons.",
     name: "Xaviera",
     role: "Parent",
-    avatar: "https://via.placeholder.com/50?text=X", // Replace with actual images
+    
     iconColor: "text-purple-700",
   },
   {
@@ -14,7 +14,7 @@ const testimonials = [
       "Outschool has something for everyone. Whatever your kid's interest, there is likely an available class, a teacher willing to create something, or include it in an existing class.",
     name: "Amy",
     role: "Parent",
-    avatar: "https://via.placeholder.com/50?text=A",
+    
     iconColor: "text-pink-500",
   },
   {
@@ -22,7 +22,7 @@ const testimonials = [
       "My daughter loves her Outschool classes and they are incredibly convenient for us as a homeschool family. The teachers are amazing!",
     name: "Audra",
     role: "Parent",
-    avatar: "https://via.placeholder.com/50?text=A",
+    
     iconColor: "text-blue-500",
   },
   {
@@ -30,7 +30,7 @@ const testimonials = [
       "Variety of classes, expert teachers, classes for introverted students or students looking for social settings. Both core classes and fun electives.",
     name: "Shauna",
     role: "Parent",
-    avatar: "https://via.placeholder.com/50?text=S",
+    
     iconColor: "text-yellow-500",
   },
 ];

@@ -5,47 +5,47 @@ const TeamSection = () => {
     {
       name: "Midhun Noble",
       role: "Co Founder",
-      image: "/midhun.jpg",
+      image: "/assests/midhun.jpg",
       description:
         "Midhun is a Social Entrepreneur who has been part of building and scaling several social ventures. Midhun has a Bachelors in Psychology and MBA in Marketing.",
       email: "mailto:midhun@example.com",
-      profile: "#",
+      profile: "https://www.linkedin.com/in/midhunnoble/",
     },
     {
       name: "Dr Bindiya Shajith",
       role: "Head of Programs",
-      image: "/bindiya.jpg",
+      image: "/assests/bindhiya.jpg",
       description:
         "Dr Bindiya is a TEACCH certified professional. She has a PhD in School Psychology from NCSU, USA and has over 15+ years in working with neuro-diverse children. She designs and supervises the programs at Insighte.",
       email: "mailto:bindiya@example.com",
-      profile: "#",
+      profile: "https://teacch.com/directory/bindiya-shajith/",
     },
     {
-      name: "Riya Thomas",
-      role: "Therapy Lead",
-      image: "/riya.jpg",
+      name: "Meghana Ravikumar",
+      role: "Head of Operations",
+      image: "/assests/meghana.jpg",
       description:
-        "Riya has extensive experience in occupational therapy and behavioral support, focusing on developmental strategies for neurodiverse children.",
+        "Meghana  holds a Masters in Psychology and a PG Diploma in Special Education and coordinates, manages our programs",
       email: "mailto:riya@example.com",
-      profile: "#",
+      profile: "https://www.linkedin.com/in/meghana-ravikumar-056a00185/",
     },
     {
-      name: "Aarav Menon",
-      role: "Technology Head",
-      image: "/aarav.jpg",
+      name: "Navya Bachanna",
+      role: "HR MANAGER and child psychologist",
+      image: "/assests/navya.jpg",
       description:
-        "Aarav leads our tech initiatives, integrating data-driven solutions and digital tools to enhance personalized care and service delivery.",
+        "Navya Bachanna holds a Masters in Clinical psychology. She handles our recruitment, clients and employees grievances.",
       email: "mailto:aarav@example.com",
-      profile: "#",
+      profile: "https://www.linkedin.com/in/navya-bachanna-a1b532260/",
     },
     {
       name: "Allinclusive Foundation",
       role: "Supported By",
-      image: "/allinclusive.jpg",
+      image: "/assests/allinclusive.jpg",
       description:
         "Allinclusive Foundation is a sister concern of Insighte whose Board serves as advisors for Insighte in facilitating inclusion.",
       email: "mailto:foundation@example.com",
-      profile: "#",
+      profile: "https://allinclusivefoundation.org/",
     },
   ];
 
@@ -66,11 +66,14 @@ const TeamSection = () => {
             key={index}
             className="bg-white border border-gray-100 rounded-2xl p-6 shadow-xl flex flex-col items-center text-center hover:shadow-2xl transition-shadow duration-300 hover:-translate-y-1 transform"
           >
-            <img
+           <img
               src={member.image}
               alt={member.name}
-              className="w-24 h-24 rounded-full object-cover mb-4 shadow-sm border-4 border-white"
+              className={`w-24 h-24 rounded-full object-cover mb-4 shadow-sm border-4 border-white ${
+              member.name === "Navya Bachanna" ? "object-[center_-20px]" : ""
+              }`}
             />
+
             <h3 className="text-lg font-bold text-[#1f1147] mb-1">
               {member.name}
             </h3>
