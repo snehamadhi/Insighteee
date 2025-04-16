@@ -1,5 +1,6 @@
 import React from "react";
 import {motion} from 'framer-motion';
+import { Link } from "react-router-dom";
 // --- Parents review testimonials ---
 const testimonials = [
   {
@@ -179,7 +180,7 @@ export default function ShadowTeachingSec() {
       transition={{ duration: 0.8, delay: 0.4 }}
     >
       <img
-        src="/images/shadow-teacher-illustration.svg"
+        src="\assests\shadowteaching.jpg"
         alt="Shadow teacher helping student in class"
         className="w-full max-w-md mx-auto"
       />
@@ -259,6 +260,7 @@ export default function ShadowTeachingSec() {
         <p className="text-lg text-gray-700 mb-6 max-w-2xl mx-auto">
           Join hundreds of parents and schools who trust our shadow teachers to make inclusion a reality. Start your journey with us today.
         </p>
+        <Link
         <button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-full shadow-lg transition-all duration-300">
           Contact Us
         </button>

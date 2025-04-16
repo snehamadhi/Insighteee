@@ -120,7 +120,7 @@ const ChildcareHeroPage = () => {
         </div>
         <div className="hidden md:block">
           <img
-            src="/images/homecare-illustration.png"
+            src="\assests\homecarepic.jpg"
             alt="Homecare Illustration"
             className="w-full h-auto rounded-2xl shadow-lg"
           />
