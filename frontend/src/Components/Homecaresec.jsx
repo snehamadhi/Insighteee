@@ -246,7 +246,14 @@ const ChildcareHeroPage = () => {
           <h2 className="text-2xl font-bold text-cyan-300 mb-1">Get a free Consultation</h2>
           <p className="text-sm text-cyan-100">Not able to make a decision yet!</p>
         </div>
-        <button className="text-cyan-300 font-semibold text-lg hover:underline">Book Now</button>
+        <Link
+        to="/appform"
+        className="inline-block bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600 transition px-8 py-4 rounded-full shadow-md text-white font-semibold text-lg text-center w-max"
+        >
+          Book Now
+        </Link>
+
+
         <div className="absolute top-0 left-0 w-32 h-32 bg-cyan-500 rounded-br-full opacity-20"></div>
         <div className="absolute bottom-0 right-0 w-32 h-32 bg-yellow-400 rounded-tl-full opacity-20"></div>
       </div>

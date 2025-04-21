@@ -1,4 +1,7 @@
 import React from "react";
+import { Link } from "react-router-dom";
+
+
 
 const AboutUs = () => {
   return (
@@ -15,10 +18,16 @@ const AboutUs = () => {
           <p className="text-lg md:text-xl text-purple-700 leading-relaxed max-w-lg">
             Our vision is to unlock endless possibilities for children to live vibrant, fulfilled lives filled with joy, creativity, and growth.
           </p>
-          <button className="bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 transition px-8 py-3 rounded-full shadow-md text-white font-semibold">
+          <Link
+          to="/contact-us"
+           className="bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 transition px-8 py-3 rounded-full shadow-md text-white font-semibold">
             Contact Us
-          </button>
+          </Link>
         </div>
+
+        
+
+
 
         {/* Right Side Illustration */}
         <div className="relative">
