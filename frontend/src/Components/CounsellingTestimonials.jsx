@@ -10,7 +10,7 @@ const CounsellingTestimonials = () => {
             {/* Image/Icon */}
             <div className="w-full md:w-1/3 flex justify-center mb-8 md:mb-0">
               <img
-                src="/testimonial-icon.png" // replace with your actual path
+                src="\assests\5startestimonial.jpg" // replace with your actual path
                 alt="Testimonial icon"
                 className="w-48 h-48 object-contain"
               />

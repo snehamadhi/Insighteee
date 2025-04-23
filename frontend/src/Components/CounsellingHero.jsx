@@ -49,7 +49,7 @@ export default function SafeSpaceSection() {
         >
           <div className="rounded-[2rem] bg-white/30 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden max-w-md mx-auto">
             <img
-              src="/your-image-path.jpg"
+              src="\assests\therapy.jpg"
               alt="Therapist session illustration"
               className="w-full h-full object-cover"
             />

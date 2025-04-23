@@ -46,52 +46,74 @@ export default function CombinedCards() {
     >
 
       {/* --- Card 1 --- */}
+      
       <div className="flex flex-col md:flex-row items-center justify-between gap-10">
-        <motion.div className="md:w-1/2" variants={textVariants}>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-            Find your child's champion
-          </h1>
-          <p className="text-lg text-gray-600">
-            Browse Insighte's network of compassionate and affirmative practitioners, reviewing their expertise and specializations to find the ideal therapist for your unique needs.
-          </p>
-        </motion.div>
+  <motion.div className="md:w-1/2" variants={textVariants}>
+    <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+      Find your child's champion
+    </h1>
+    <p className="text-lg text-gray-600">
+      Browse Insighte's network of compassionate and affirmative practitioners, reviewing their expertise and specializations to find the ideal therapist for your unique needs.
+    </p>
+  </motion.div>
 
-        <motion.div className="md:w-1/2 h-64 bg-gray-200 rounded-xl" variants={imageVariants}>
-          {/* Replace this div with an <img> if you have an actual image */}
-        </motion.div>
-      </div>
+  <motion.div className="md:w-1/2 flex justify-center" variants={imageVariants}>
+    <div className="w-4/5 md:w-3/4">
+      <img 
+        src="\assests\servicecard1.png" 
+        alt="Service Card" 
+        className="w-full h-auto rounded-2xl object-cover"
+      />
+    </div>
+  </motion.div>
+</div>
+
+
 
       {/* --- Card 2 --- */}
-      <div className="flex flex-col md:flex-row-reverse items-center justify-between gap-10">
-        <motion.div className="md:w-1/2" variants={textVariants}>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-            Empower your child with therapy that fits
-          </h1>
-          <p className="text-lg text-gray-600">
-            Whether you're looking for play therapy, CBT, or family sessions, Insighte matches you with a therapist that aligns with your child’s personality, values, and growth needs.
-          </p>
-        </motion.div>
+      <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+  <motion.div className="md:w-1/2" variants={textVariants}>
+    <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+      Find your child's champion
+    </h1>
+    <p className="text-lg text-gray-600">
+      Browse Insighte's network of compassionate and affirmative practitioners, reviewing their expertise and specializations to find the ideal therapist for your unique needs.
+    </p>
+  </motion.div>
 
-        <motion.div className="md:w-1/2 h-64 bg-gray-200 rounded-xl" variants={imageVariants}>
-          {/* Replace this div with an <img> if you have an actual image */}
-        </motion.div>
-      </div>
+  <motion.div className="md:w-1/2 flex justify-center" variants={imageVariants}>
+    <div className="w-4/5 md:w-3/4">
+      <img 
+        src="\assests\servicecard2.png" 
+        alt="Service Card 2" 
+        className="w-full h-auto rounded-2xl object-cover"
+      />
+    </div>
+  </motion.div>
+</div>
 
       {/* --- Card 3 --- */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-10">
-        <motion.div className="md:w-1/2" variants={textVariants}>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-            Get a <br /> Strength Building plan
-          </h1>
-          <p className="text-lg text-gray-600">
-            Collaborate with your therapist to create a tailored plan, addressing your needs and setting achievable goals to be your best version.
-          </p>
-        </motion.div>
+  <motion.div className="md:w-1/2" variants={textVariants}>
+    <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+      Get a <br /> Strength Building plan
+    </h1>
+    <p className="text-lg text-gray-600">
+      Collaborate with your therapist to create a tailored plan, addressing your needs and setting achievable goals to be your best version.
+    </p>
+  </motion.div>
 
-        <motion.div className="md:w-1/2 h-64 bg-gray-200 rounded-xl" variants={imageVariants}>
-          {/* Replace this div with an <img> if you have an actual image of the right-hand card UI */}
-        </motion.div>
-      </div>
+  <motion.div className="md:w-1/2 flex justify-center" variants={imageVariants}>
+    <div className="w-4/5 md:w-3/4">
+      <img 
+        src="\assests\servicecard3.png" 
+        alt="Service Card 3" 
+        className="w-full h-auto rounded-2xl object-cover" 
+      />
+    </div>
+  </motion.div>
+</div>
+
 
     </motion.div>
   );
