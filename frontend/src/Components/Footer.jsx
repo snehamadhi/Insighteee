@@ -9,7 +9,6 @@ export default function Footer() {
       
       <nav className="flex space-x-8 text-gray-300 text-sm md:text-base mb-4">
         <Link to="/about" className="hover:text-white transition duration-300">About</Link>
-        <Link to="/careers" className="hover:text-white transition duration-300">Careers</Link>
         <Link to="/contact-us" className="hover:text-white transition duration-300">Contact</Link>
         <Link to="/blogs" className="hover:text-white transition duration-300">Blogs</Link>
       </nav>

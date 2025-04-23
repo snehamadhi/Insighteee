@@ -11,6 +11,7 @@ import Navbar from "./Components/Navbar";
 import Counselling from "./Pages/Counselling";
 import AppForm from "./Pages/AppForm";
 import Dashboard from "./Pages/Dashboard";
+import ScrollToTop from "./Components/ScrollToTop";
 // import Counselors from "./Pages/Counselors";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
   return (
     <div className="App">
       {!hideNavbar && <Navbar />}
+      <ScrollToTop />
 
       <Routes>
         <Route path="/" element={<Home />} />

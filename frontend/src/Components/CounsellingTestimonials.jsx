@@ -7,7 +7,7 @@ const CounsellingTestimonials = () => {
           </h2>
   
           <div className="bg-white rounded-2xl shadow-md flex flex-col md:flex-row items-center text-left p-8 md:p-12 max-w-5xl mx-auto">
-            {/* Image/Icon */}
+            
             <div className="w-full md:w-1/3 flex justify-center mb-8 md:mb-0">
               <img
                 src="\assests\5startestimonial.jpg" // replace with your actual path
