@@ -23,10 +23,10 @@ class bookAppointment(Base):
     name = Column(Text, index=True)
     phone_num = Column(Text, index=True)
     email = Column(Text, index=True)
-    service = Column(ARRAY(text), index=True)
+    service = Column(ARRAY(Text), index=True)
     address = Column(Text, index=True)
 
-class contactform(Base):
+class contactForm(Base):
     __tablename__ = 'contact_form'
     id = Column(Integer,primary_key=True,index=True)
     Name = Column(Text, index=True)
