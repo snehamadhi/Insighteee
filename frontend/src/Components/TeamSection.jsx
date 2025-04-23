@@ -38,15 +38,7 @@ const TeamSection = () => {
       email: "mailto:aarav@example.com",
       profile: "https://www.linkedin.com/in/navya-bachanna-a1b532260/",
     },
-    {
-      name: "Allinclusive Foundation",
-      role: "Supported By",
-      image: "/assests/allinclusive.jpg",
-      description:
-        "Allinclusive Foundation is a sister concern of Insighte whose Board serves as advisors for Insighte in facilitating inclusion.",
-      email: "mailto:foundation@example.com",
-      profile: "https://allinclusivefoundation.org/",
-    },
+    
   ];
 
   return (
@@ -69,7 +61,7 @@ const TeamSection = () => {
            <img
               src={member.image}
               alt={member.name}
-              className={`w-24 h-24 rounded-full object-cover mb-4 shadow-sm border-4 border-white ${
+              className={`w-40 h-40 rounded-xl object-cover mb-4 shadow-sm border-4 border-white transition-transform duration-300 hover:scale-105 ${
               member.name === "Navya Bachanna" ? "object-[center_-20px]" : ""
               }`}
             />
@@ -94,7 +86,7 @@ const TeamSection = () => {
                 href={member.profile}
                 className="bg-gray-100 hover:bg-gray-200 text-[#1f1147] py-2 px-4 rounded-full text-sm font-medium shadow"
               >
-                View Profile
+                Linkedln
               </a>
             </div>
           </div>

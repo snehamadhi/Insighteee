@@ -110,7 +110,7 @@ const MoreChildcareExpertsSection = () => {
             key={index}
             className="group bg-white rounded-[2rem] shadow-xl hover:shadow-2xl hover:-translate-y-1 transition duration-300 border border-purple-100 p-6 flex flex-col items-center text-center"
           >
-            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-pink-200 shadow-md mb-4">
+            <div className="w-35 h-35 md:w-32 md:h-32 rounded-xl overflow-hidden border-4 border-pink-200 shadow-md mb-4">
               <img
                 src={expert.image}
                 alt={expert.name}

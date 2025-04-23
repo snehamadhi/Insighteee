@@ -77,7 +77,7 @@ const ChildcareExpertsSection = ({onViewAll}) => {
             key={index}
             className="group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition duration-300 border border-purple-100 p-8 flex flex-col items-center text-center hover:-translate-y-1"
           >
-            <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-pink-200 shadow-md mb-5">
+            <div className="w-35 h-35 rounded-xl overflow-hidden border-4 border-pink-200 shadow-md mb-5">
               <img
                 src={expert.image}
                 alt={expert.name}
