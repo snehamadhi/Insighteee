@@ -1,9 +1,10 @@
 from fastapi import FastAPI,Depends
 from sqlalchemy.orm import Session
 from database import SessionLocal
-from models import contactForm, bookAppointment
+from models import contactForm, bookAppointment, Counsellor
 from schemas import ContactUsCreate,ContactUs as ContactUsSchema
 from schemas import BookAppointmentCreate, BookAppointment as AppointmentSchema
+from schemas import CounsellorSchema
 from fastapi.middleware.cors import CORSMiddleware
 
 app=FastAPI()
@@ -40,3 +41,8 @@ async def book_appointment(data: BookAppointmentCreate, db: Session = Depends(ge
     db.commit()
     db.refresh(new_entry)
     return new_entry
+
+@app.get("/counsellors/",response_model = list[CounsellorSchema])
+async def get_counsellor(db :Session = Depends(get_db)):
+    counsellors = db.query(Counsellor).all()
+    return counsellors

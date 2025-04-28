@@ -23,19 +23,19 @@ class BookAppointment(BookAppointmentCreate):
     class Config:
         orm_mode = True
 
-class CounsellorCreate(BaseModel):
+class CounsellorSchema(BaseModel):
+    id:int
     name: str
-    qualifications: str
+    qualification: str
     experience: str
-    short_bio: str
-    long_bio: str
+    # short_bio: str
+    # long_bio: str
     concerns: str
     languages: str
-    hobbies: str
+    # hobbies: str
     linkedin: str
     photo: str
 
-class Counsellor(CounsellorCreate):
-    id: int
     class Config:
         orm_mode = True
+    
