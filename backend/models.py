@@ -23,7 +23,7 @@ class bookAppointment(Base):
     name = Column(Text, index=True)
     phone_num = Column(Text, index=True)
     email = Column(Text, index=True)
-    service = Column(ARRAY(Text), index=True)
+    service = Column(Text, index=True)
     address = Column(Text, index=True)
 
 class contactForm(Base):

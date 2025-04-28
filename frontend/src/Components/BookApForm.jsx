@@ -1,6 +1,54 @@
-import React from "react";
+import React, { useState } from "react";
 
 const BookApForm = () => {
+  const [appointment, setAppointment] = useState({
+    name: "",
+    phone_num: "",
+    email: "",
+    service: "",
+    address: "",
+  });
+
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const validServices = ["Counselling", "Homecare", "Shadow Teacher"];
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setAppointment((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    // Validate service
+    if (!validServices.includes(appointment.service)) {
+      setErrorMessage("Please select a valid service (Counselling, Homecare, Shadow Teacher).");
+      return;
+    }
+
+    setErrorMessage(""); // Clear any previous errors
+
+    try {
+      const res = await fetch("http://localhost:8000/book-appointment/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(appointment),
+      });
+
+      if (res.ok) {
+        setIsSubmitted(true); // Set submission state to true on success
+      } else {
+        console.error("Failed to submit form.");
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-white to-pink-50 px-6 md:px-20 py-16 flex flex-col md:flex-row justify-between items-center gap-10">
       {/* Left Side */}
@@ -40,40 +88,66 @@ const BookApForm = () => {
       </div>
 
       {/* Right Side */}
-      <form className="w-full md:w-1/2 bg-white rounded-2xl shadow-xl p-8 space-y-5">
-        <input
-          type="text"
-          placeholder="Your name"
-          className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
-        />
-        <input
-          type="tel"
-          placeholder="Phone number"
-          className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
-        />
-        <input
-          type="email"
-          placeholder="Email address"
-          className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
-        />
-        <select className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm text-gray-500 outline-none focus:ring-2 focus:ring-pink-300">
-          <option>Select a Service</option>
-          <option>Speech Therapy</option>
-          <option>Child Counselling</option>
-          <option>Parent Coaching</option>
-        </select>
-        <input
-          type="text"
-          placeholder="Complete service address with pincode"
-          className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
-        />
-        <button
-          type="submit"
-          className="w-full bg-purple-600 text-white py-3 rounded-full hover:bg-purple-700 transition text-lg font-medium"
+      {!isSubmitted ? (
+        <form
+          className="w-full md:w-1/2 bg-white rounded-2xl shadow-xl p-8 space-y-5"
+          onSubmit={handleSubmit}
         >
-          Book Now
-        </button>
-      </form>
+          <input
+            type="text"
+            placeholder="Your name"
+            name="name"
+            value={appointment.name}
+            onChange={handleChange}
+            className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
+          />
+          <input
+            type="tel"
+            placeholder="Phone number"
+            name="phone_num"
+            value={appointment.phone_num}
+            onChange={handleChange}
+            className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
+          />
+          <input
+            type="email"
+            placeholder="Email address"
+            name="email"
+            value={appointment.email}
+            onChange={handleChange}
+            className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
+          />
+          <input
+            name="service"
+            placeholder="Service"
+            value={appointment.service}
+            onChange={handleChange}
+            className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
+          />
+          <input
+            type="text"
+            placeholder="Complete service address with pincode"
+            name="address"
+            value={appointment.address}
+            onChange={handleChange}
+            className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
+          />
+          {errorMessage && (
+            <p className="text-red-500 text-sm">{errorMessage}</p>
+          )}
+          <button
+            type="submit"
+            className="w-full bg-purple-600 text-white py-3 rounded-full hover:bg-purple-700 transition text-lg font-medium"
+          >
+            Book Now
+          </button>
+        </form>
+      ) : (
+        <div className="w-full md:w-1/2 bg-white rounded-2xl shadow-xl p-8 flex flex-col items-center justify-center">
+          <div className="text-6xl text-green-600">✔</div>
+          <h2 className="text-xl text-gray-800 mt-4">Thank you! We will get back to you soon.</h2>
+        </div>
+      )}
     </div>
   );
 };
