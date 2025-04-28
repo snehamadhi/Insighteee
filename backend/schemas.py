@@ -1,9 +1,9 @@
 from pydantic import BaseModel
 
 class ContactUsCreate(BaseModel):
-    Name: str
+    name: str
     email: str
-    phone_num: str
+    phone: str
     message: str
 
 class ContactUs(ContactUsCreate):
