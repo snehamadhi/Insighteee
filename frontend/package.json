@@ -12,7 +12,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.0.17",
     "frameloop": "^1.0.0",
-    "framer-motion": "^12.9.0",
+    "framer-motion": "^12.9.2",
     "lucide-react": "^0.487.0",
     "motion-dom": "^12.9.0",
     "react": "^19.0.0",

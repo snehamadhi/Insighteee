@@ -12,8 +12,8 @@ import Counselling from "./Pages/Counselling";
 import AppForm from "./Pages/AppForm";
 import Dashboard from "./Pages/Dashboard";
 import ScrollToTop from "./Components/ScrollToTop";
-import Counselors from "./Pages/Counselors";
-// import Counselors from "./Pages/Counselors";
+import CounsellorPage from "./Pages/CounsellorPage";
+
 
 function App() {
   const location = useLocation();
@@ -26,7 +26,7 @@ function App() {
       <div className="App">
         {!hideNavbar && <Navbar />}
         <ScrollToTop />
-  
+
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -34,17 +34,15 @@ function App() {
           <Route path="/homecare" element={<Homecare />} />
           <Route path="/shadow-teaching" element={<ShadowTeaching />} />
           <Route path="/contact-us" element={<Contacts />} />
-          <Route path="/counselling" element={<Counselling />} />
-          {/* <Route path="/counselors" element={<Counselors />} /> */}
+          <Route path="/counselling" element={<Counselling />} /> 
           <Route path="/appform" element={<AppForm />} />
           <Route path="/dashboard/*" element={<Dashboard />} />
+         
         </Routes>
+        <CounsellorPage />
       </div>
-      <Counselors />
     </>
   );
-  
-  
 }
 
 export default App;
