@@ -22,25 +22,29 @@ function App() {
   const hideNavbar = location.pathname.startsWith("/dashboard");
 
   return (
-    // <div className="App">
-    //   {!hideNavbar && <Navbar />}
-    //   <ScrollToTop />
-
-    //   <Routes>
-    //     <Route path="/" element={<Home />} />
-    //     <Route path="/about" element={<About />} />
-    //     <Route path="/blogs" element={<Blog />} />
-    //     <Route path="/homecare" element={<Homecare />} />
-    //     <Route path="/shadow-teaching" element={<ShadowTeaching />} />
-    //     <Route path="/contact-us" element={<Contacts />} />
-    //     <Route path="/counselling" element={<Counselling />} />
-    //     {/* <Route path="/counselors" element={<Counselors />} /> */}
-    //     <Route path="/appform" element={<AppForm />} />
-    //     <Route path="/dashboard/*" element={<Dashboard />} />
-    //   </Routes>
-    // </div>
-    <Counselors />
+    <>
+      <div className="App">
+        {!hideNavbar && <Navbar />}
+        <ScrollToTop />
+  
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/blogs" element={<Blog />} />
+          <Route path="/homecare" element={<Homecare />} />
+          <Route path="/shadow-teaching" element={<ShadowTeaching />} />
+          <Route path="/contact-us" element={<Contacts />} />
+          <Route path="/counselling" element={<Counselling />} />
+          {/* <Route path="/counselors" element={<Counselors />} /> */}
+          <Route path="/appform" element={<AppForm />} />
+          <Route path="/dashboard/*" element={<Dashboard />} />
+        </Routes>
+      </div>
+      <Counselors />
+    </>
   );
+  
+  
 }
 
 export default App;
