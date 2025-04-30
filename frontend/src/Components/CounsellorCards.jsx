@@ -57,7 +57,7 @@ const counsellors = [
     "qualifications": [
       "MSc. Counselling Psychology"
     ],
-    "experience": "Over 2 years - with a focus on children on the neurodevelopmental spectrum",
+    "experience": "2+ years",
     "employment": "Employed at Insighte Childcare from June 2023 to present",
     "shortBio": "Harshita Lalwani is a committed and compassionate child therapist with a Master's degree in Counselling Psychology. She specializes in understanding and addressing the unique emotional, social, and cognitive needs of children and adolescents. Harshita is experienced in providing support to young people facing a variety of challenges, including educational counselling, ensuring that academic issues are considered within the broader context of their lives. She is dedicated to empowering young individuals to thrive emotionally, socially, and academically.",
     "longBio": "Harshita Lalwani holds a Master's degree in Counselling Psychology and has been a valuable member of Insighte Childcare since June 2023. With over 2 years of professional experience, Harshita has made significant contributions to the field of mental health. During her Master's program, she worked closely with children on the neurodevelopmental spectrum, providing therapy to children and adolescents. Harshita possesses a thorough understanding of learning disabilities and child development across social, behavioural, and cognitive domains. She employs a variety of counselling strategies and therapeutic interventions to foster healthy growth and empower children to overcome obstacles. Her expertise includes diagnosing mental health issues and providing appropriate therapies and psychoeducation to both children and their stakeholders, such as parents. Harshita's proficiency with various inventory and screening methods ensures reliable assessments and the creation of targeted treatment plans.",
@@ -152,10 +152,10 @@ const counsellors = [
   {
     "name": "Shefali Singh",
     "qualifications": [
-      "Bachelor's in Psychology (BA Hons) from Symbiosis Pune",
+      "Bachelor's in Psychology",
       "MA in clinical psychology from SNDT mumbai"
     ],
-    "experience": "+2 years",
+    "experience": "2+ years",
     "shortBio": "Shefali is a compassionate therapist dedicated to understanding and addressing emotions from their roots. With a deep passion for the human psyche, Shefali combines her love for reading, suspenseful movies, singing, and badminton with her professional work. Inspired by serene mountain landscapes, she brings genuine empathy and sincerity to her practice, guiding clients towards self-discovery and growth.",
     "longBio": "Shefali is a highly empathetic therapist with a profound commitment to understanding emotions from their core. Her passion for delving into the human psyche is complemented by her personal interests, which include immersing herself in books, enjoying suspenseful movies, and finding joy in singing and playing badminton. The tranquil beauty of mountain landscapes provides Shefali with inspiration and clarity, enriching her therapeutic approach. In her professional practice, Shefali employs a sincere and compassionate approach, recognizing that true healing begins with genuine empathy. She is dedicated to guiding her clients on their journey of self-discovery and personal growth, helping them navigate their emotional challenges with understanding and support. Through her empathetic and insightful approach, Shefali fosters a therapeutic environment that promotes healing and transformation.",
     "concernsAddressed": [

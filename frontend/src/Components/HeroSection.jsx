@@ -1,6 +1,8 @@
 import { motion } from "framer-motion"; // Import motion
+import { useNavigate } from "react-router-dom";
 
 const HeroSection = () => {
+  const navigate = useNavigate();
   return (
     <section className="relative flex items-center justify-between px-20 py-40
       bg-gradient-to-r from-pink-100 via-purple-300 to-pink-100 
@@ -23,7 +25,7 @@ const HeroSection = () => {
           journey. Because care should be as seamless as love.
         </p>
 
-        <button className="mt-6 bg-purple-600 text-white text-lg font-semibold px-8 py-3 rounded-full shadow-md 
+        <button onClick={()=>navigate("/appform")} className="mt-6 bg-purple-600 text-white text-lg font-semibold px-8 py-3 rounded-full shadow-md 
           relative overflow-hidden transition-all duration-300 ease-in-out
           hover:scale-105 hover:shadow-xl active:scale-95 before:absolute before:inset-0 before:bg-white/20 before:opacity-0
           before:transition-opacity before:duration-300 hover:before:opacity-100">

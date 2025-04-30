@@ -1,6 +1,6 @@
 import React from "react";
 import {motion} from 'framer-motion';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 // --- Parents review testimonials ---
 const testimonials = [
   {
@@ -107,6 +107,7 @@ const promises = [
 
 // --- Components ---
 function PricingCard({ title, price, unit, features, bgColor, popular, icon }) {
+  const navigate = useNavigate();
   return (
     <div
       className={`w-full rounded-2xl shadow-xl p-6 ${bgColor} relative transform transition duration-300 hover:scale-105 hover:shadow-2xl flex flex-col justify-between`}
@@ -128,7 +129,7 @@ function PricingCard({ title, price, unit, features, bgColor, popular, icon }) {
           ))}
         </ul>
       </div>
-      <button className="bg-purple-600 text-white font-semibold py-2 px-4 rounded hover:bg-purple-700">
+      <button onClick={()=>navigate("/appform")} className="bg-purple-600 text-white font-semibold py-2 px-4 rounded hover:bg-purple-700">
         Enquire Now
       </button>
     </div>
@@ -149,6 +150,7 @@ function InfoCard({ icon, title, description }) {
 
 // --- Main Component ---
 export default function ShadowTeachingSec() {
+  const navigate = useNavigate();
   return (
     <>
     <section className="bg-gradient-to-r from-[#f7ecfa] via-[#f0ddff] to-[#f7ecfa] py-56 px-6">
@@ -167,7 +169,7 @@ export default function ShadowTeachingSec() {
       <p className="text-lg text-gray-700 mt-6">
         Our trained shadow teachers provide compassionate one-on-one assistance in classroom settings — helping children with learning or behavioral needs succeed at their own pace.
       </p>
-      <button className="mt-8 bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-3 rounded-full shadow-lg hover:opacity-90 transition">
+      <button onClick={()=>navigate("/appform")}className="mt-8 bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-3 rounded-full shadow-lg hover:opacity-90 transition">
         Book a Shadow Teacher
       </button>
     </motion.div>

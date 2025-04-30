@@ -1,8 +1,10 @@
 // File: components/SafeSpaceSection.jsx
 
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 export default function SafeSpaceSection() {
+  const navigate = useNavigate();
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-tr from-pink-50 via-white to-purple-100 py-60 px-6 md:px-20">
 
@@ -31,7 +33,7 @@ export default function SafeSpaceSection() {
             heal, and grow emotionally.
           </p>
           <div className="flex gap-4 mt-4">
-            <button className="rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white px-8 py-3 font-semibold shadow-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
+            <button onClick={()=>navigate("/appform")} className="rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white px-8 py-3 font-semibold shadow-xl hover:scale-105 hover:shadow-2xl transition-all duration-300">
               Book a Session
             </button>
             {/* <button className="rounded-full border border-purple-300 text-purple-700 px-6 py-3 font-medium hover:bg-purple-50 transition-all duration-300">
