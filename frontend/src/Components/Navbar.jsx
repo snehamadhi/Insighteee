@@ -19,7 +19,7 @@ const Navbar = () => {
         <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-[100] px-10 py-0 flex items-center justify-between">
             {/* Logo */}
             <div className="flex items-center space-x-3">
-                <img src="\assests\insighte_logo.png" alt="Insighte Logo" className="h-20 " />
+                <a href="/"><img src="\assests\insighte_logo.png" alt="Insighte Logo" className="h-20 " /></a>
                 <span className="text-2xl font-bold text-purple-700"></span>
             </div>
 

@@ -37,9 +37,8 @@ function App() {
           <Route path="/counselling" element={<Counselling />} /> 
           <Route path="/appform" element={<AppForm />} />
           <Route path="/dashboard/*" element={<Dashboard />} />
-         
+          <Route path="/counsellors" element={<CounsellorPage />} />
         </Routes>
-        <CounsellorPage />
       </div>
     </>
   );

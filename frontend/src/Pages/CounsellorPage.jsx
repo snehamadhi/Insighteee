@@ -1,12 +1,13 @@
 // src/Pages/CounsellorPage.jsx
 import React from "react";
 import CounsellorCards from "../Components/CounsellorCards";
+import Footer from "../Components/Footer";
 
 const CounsellorPage = () => {
   return (
     <div>
-      <h1 className="text-2xl font-bold text-center my-4">Our Counsellors</h1>
       <CounsellorCards />
+      <Footer/>
     </div>
   );
 };
