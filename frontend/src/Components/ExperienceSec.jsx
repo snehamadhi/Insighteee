@@ -1,4 +1,5 @@
 import { FaHandHoldingMedical, FaUserMd, FaHandsHelping } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const insights = [
   {
@@ -19,6 +20,7 @@ const insights = [
 ];
 
 const ExperienceInsight = () => {
+  const navigator = useNavigate();
   return (
     <section className="w-full px-6 md:px-16 py-12 bg-white">
       {/* Header */}
@@ -40,7 +42,7 @@ const ExperienceInsight = () => {
 
       {/* Call to Action */}
       <div className="mt-8 flex justify-center">
-        <button className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-6 py-3 rounded-full text-lg font-semibold hover:scale-105 transition-transform">
+        <button onClick={()=>navigator("/appform")} className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-6 py-3 rounded-full text-lg font-semibold hover:scale-105 transition-transform">
           Get Insighte
         </button>
       </div>
