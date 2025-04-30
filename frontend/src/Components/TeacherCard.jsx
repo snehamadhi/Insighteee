@@ -27,7 +27,7 @@ const teachers = [
 const TeacherCards = () => {
   return (
     <div className="text-center py-20 px-6 bg-gradient-to-r from-pink-200 via-purple-300 to-pink-200">
-      <h2 className="text-4xl font-bold mb-14 text-gray-900 drop-shadow-sm">200+ Experienced Teachers</h2>
+      <h2 className="text-4xl font-bold mb-14 text-gray-900 drop-shadow-sm">150+ Experienced Therapists</h2>
       <div className="flex flex-wrap justify-center gap-10">
         {teachers.map((teacher, index) => (
           <div key={index} className="w-72 bg-white shadow-xl rounded-2xl overflow-hidden p-6 text-center hover:scale-105 transition-transform duration-300">
