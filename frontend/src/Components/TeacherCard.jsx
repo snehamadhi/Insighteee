@@ -10,7 +10,6 @@ const teachers = [
     name: "Mrs. Rachel",
     title: "M.S. Ed, Experienced Teacher, World Traveler, and...",
     image: "/assets/image2.jpeg",
-    link: "#",
   },
   {
     name: "Teacher Tom Bickmore",
