@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 
 const counsellors = [
   {
@@ -25,7 +24,8 @@ const counsellors = [
     ],
     "languages": ["English", "Kannada"],
     "hobbies": "During her free time, Pallavi enjoys taking long walks, listening to music, and spending time with her family, close friends, and pet dog.",
-    "linkedin": "Pallavi's Linkedin"
+    "linkedin": "Pallavi's Linkedin",
+    "image": "/assests/Pallavi_Bhaskar.png"
   },
   {
     "name": "Divya Dogra",
@@ -50,7 +50,8 @@ const counsellors = [
     ],
     "languages": ["English", "Hindi", "Kangri"],
     "hobbies": "In her free time, Divya enjoys reading, practicing yoga, and spending time with her family and friends.",
-    "linkedin": "Divya Dogra's Linkedin"
+    "linkedin": "Divya Dogra's Linkedin",
+    "image": "/assests/Divya_Dogra.png"
   },
   {
     "name": "Harshita Lalwani",
@@ -84,7 +85,8 @@ const counsellors = [
       "moderate": ["Kannada"]
     },
     "hobbies": "Harshita has an artistic side and enjoys doodling, painting, and origami. In her free time, she loves reading, exploring different cuisines, and traveling around the world. She also enjoys spending time in nature.",
-    "linkedin": "Harshita's Linkedin"
+    "linkedin": "Harshita's Linkedin",
+    "image": "/assests/Harshitha_Lalwani.png"
   },
   {
     "name": "Rebecca Michael",
@@ -115,7 +117,8 @@ const counsellors = [
     ],
     "languages": ["English"],
     "hobbies": "In her free time, Rebecca enjoys engaging in creative arts, exploring nature, and spending quality time with her family and friends.",
-    "linkedin": "Rebecca's Linkedin"
+    "linkedin": "Rebecca's Linkedin",
+    "image": "/assests/Rebecca Michael.png"
   },
   {
     "name": "Kriti Rao",
@@ -147,7 +150,8 @@ const counsellors = [
     ],
     "languages": ["English"],
     "hobbies": "Kriti enjoys incorporating creative activities into her work and spending time exploring new art forms and movement practices.",
-    "linkedin": "Kriti Rao LinkedIn Profile"
+    "linkedin": "Kriti Rao LinkedIn Profile",
+    "image": "/assests/Kriti_Rao.png"
   },
   {
     "name": "Shefali Singh",
@@ -177,7 +181,8 @@ const counsellors = [
     ],
     "languages": ["Hindi", "English"],
     "hobbies": "Reading books, Singing, Badminton",
-    "linkedin": "Shefali's Linkedin"
+    "linkedin": "Shefali's Linkedin",
+    "image": "/assests/Shefali_Singh.png"
   },
   {
     "name": "Ume Sabah",
@@ -201,7 +206,8 @@ const counsellors = [
     ],
     "languages": ["English"],
     "hobbies": "Ume enjoys incorporating a playful and practical approach into her work, reflecting her belief that therapy should be both effective and enjoyable.",
-    "linkedin": "Ume Sabah's LinkedIn"
+    "linkedin": "Ume Sabah's LinkedIn",
+    "image": "/assests/Ume_Sabah.png"
   },
   {
     "name": "Utsa Sarkar",
@@ -227,19 +233,15 @@ const counsellors = [
     ],
     "languages": ["English", "Hindi"],
     "hobbies": "Utsa enjoys exploring creative arts, engaging in therapeutic activities, and staying active through outdoor adventures.",
-    "linkedin": null
+    "linkedin": null,
+    "image": "/assests/us.png"
   },
   {
     "name": "Nikita Nath",
     "qualifications": [
       "PhD in Psychology (Ongoing)",
       "M.Sc in Psychology (Clinical Specialization)",
-      "Certificate Diploma in Basic Counseling",
-      "Strengths-Based Approach",
-      "TEACCH Approach",
-      "Sensory Integration Training",
-      "Training in Collaborative Problem Solving",
-      "Pediatric Neuro Physiotherapy"
+      "Certificate Diploma in Basic Counseling"
     ],
     "experience": "6+ years",
     "shortBio": "Nikita Nath is a Child Psychologist and content writer with extensive experience supporting neurodiverse children, including those with ADHD, ASD, GDD, Down Syndrome, Learning Disabilities, and Cerebral Palsy. Her hands-on experience has deepened her understanding of their unique needs and challenges, driving her commitment to their well-being. With an M.Sc in Psychology (Clinical Specialization) and certification in counseling skills, she integrates Humanistic and Cognitive concepts in therapy to create a safe space for children to express themselves. Nikita strongly believes in the power of adult involvement in a child's life and works toward empowering both children and caregivers for positive change and development.",
@@ -260,7 +262,8 @@ const counsellors = [
       "basic": ["Kannada", "Nepali", "German"]
     },
     "hobbies": "Nikita enjoys reading, which fuels her continuous professional growth, along with taking long walks and engaging in meaningful conversations with family and friends.",
-    "linkedin": "Nikita's Linkedin"
+    "linkedin": "Nikita's Linkedin",
+    "image": "/assests/Nikita_Nath.png"
   }
 ];
 
@@ -303,6 +306,31 @@ const CounsellorCards = () => {
     }
   };
 
+  // Function to render counsellor image or default avatar
+  const renderCounsellorImage = (counsellor) => {
+    try {
+      return (
+        <img 
+          src={counsellor.image} 
+          alt={counsellor.name}
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = "/api/placeholder/100/100";
+            e.target.style.objectFit = "cover";
+          }}
+          className="w-24 h-24 rounded-lg object-cover"
+        />
+      );
+    } catch (error) {
+      // Fallback to initials if image fails to load
+      return (
+        <div className="w-24 h-24 rounded-lg bg-gradient-to-r from-purple-300 to-pink-300 flex items-center justify-center text-white text-xl font-bold">
+          {counsellor.name.split(" ").map(name => name[0]).join("")}
+        </div>
+      );
+    }
+  };
+
   return (
     <div className="bg-pink-50 min-h-screen p-6 pt-12 mt-16">
       {/* Heading */}
@@ -319,9 +347,7 @@ const CounsellorCards = () => {
             onClick={() => openModal(counsellor)}
           >
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-24 h-24 rounded-lg bg-gradient-to-r from-purple-300 to-pink-300 flex items-center justify-center text-white text-xl font-bold">
-                {counsellor.name.split(" ").map(name => name[0]).join("")}
-              </div>
+              {renderCounsellorImage(counsellor)}
               <div>
                 <h2 className="text-lg font-bold text-purple-800">{counsellor.name}</h2>
                 <p className="text-sm text-gray-600">{counsellor.experience} experience</p>
@@ -372,7 +398,7 @@ const CounsellorCards = () => {
       {/* Modal */}
       {selectedCounsellor && (
         <div 
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 pt-24 backdrop-blur-sm bg-white/30"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 pt-24 backdrop-blur-sm bg-white/30"
           onClick={handleBackdropClick}
         >
           <div 
@@ -404,9 +430,7 @@ const CounsellorCards = () => {
             <div className="p-6">
               {/* Header */}
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-24 h-24 rounded-lg bg-gradient-to-r from-purple-300 to-pink-300 flex items-center justify-center text-white text-xl font-bold">
-                  {selectedCounsellor.name.split(" ").map(name => name[0]).join("")}
-                </div>
+                {renderCounsellorImage(selectedCounsellor)}
                 <div>
                   <h2 className="text-xl font-bold text-purple-800">{selectedCounsellor.name}</h2>
                   <p className="text-sm text-gray-600">{selectedCounsellor.experience} experience</p>
@@ -417,7 +441,7 @@ const CounsellorCards = () => {
               <div className="space-y-6">
                 <div>
                   <h3 className="font-semibold text-purple-700">About</h3>
-                  <p className="text-sm text-gray-700 mt-2">{selectedCounsellor.shortBio}</p>
+                  <p className="text-sm text-gray-700 mt-2">{selectedCounsellor.longBio}</p>
                 </div>
 
                 <div>
@@ -447,6 +471,13 @@ const CounsellorCards = () => {
                   <h3 className="font-semibold text-purple-700">Languages</h3>
                   <p className="text-sm text-gray-700 mt-2">{formatLanguages(selectedCounsellor.languages)}</p>
                 </div>
+                
+                {selectedCounsellor.hobbies && (
+                  <div>
+                    <h3 className="font-semibold text-purple-700">Personal Interests</h3>
+                    <p className="text-sm text-gray-700 mt-2">{selectedCounsellor.hobbies}</p>
+                  </div>
+                )}
               </div>
 
               {/* Footer */}
