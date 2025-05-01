@@ -348,7 +348,7 @@ const CounsellorCards = () => {
   );
 
   return (
-    <div className="bg-pink-50 min-h-screen p-4 md:p-6 lg:p-8 pt-16">
+    <div className="bg-pink-50 min-h-screen p-10 md:p-6 lg:p-26 pt-16">
       {/* Heading and Search */}
       <div className="max-w-6xl mx-auto mb-8">
         <h2 className="text-3xl md:text-4xl font-bold text-center text-purple-800 mb-6 scroll-mt-32" id="counsellors-section">
