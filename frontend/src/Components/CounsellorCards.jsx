@@ -9,8 +9,6 @@ const CounsellorCards = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // In a real app, you would fetch this data from an API
-    // For this example, we're simulating that with a timeout
     setTimeout(() => {
       setCounsellors([
         {
