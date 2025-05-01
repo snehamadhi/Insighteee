@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const counsellors = [
   {
@@ -270,6 +271,7 @@ const counsellors = [
 
 const CounsellorCards = () => {
   const [selectedCounsellor, setSelectedCounsellor] = useState(null);
+  const  navigate = useNavigate();
 
   // Function to format languages based on structure
   const formatLanguages = (languages) => {
@@ -384,8 +386,8 @@ const CounsellorCards = () => {
                 className="px-4 py-2 bg-purple-600 text-white font-bold rounded hover:bg-purple-700 transition"
                 onClick={(e) => {
                   e.stopPropagation(); // Prevent the card's onClick from firing
-                  // Add your booking logic here
-                  alert('Booking feature will be implemented here');
+                  navigate("/counsellor-ap-form")
+                  // alert('Booking feature will be implemented here');
                 }}
               >
                 BOOK NOW

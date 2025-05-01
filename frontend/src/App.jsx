@@ -13,6 +13,7 @@ import AppForm from "./Pages/AppForm";
 import Dashboard from "./Pages/Dashboard";
 import ScrollToTop from "./Components/ScrollToTop";
 import CounsellorPage from "./Pages/CounsellorPage";
+import CounsellorBooking from "./Pages/CounsellorBooking";
 
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
           <Route path="/appform" element={<AppForm />} />
           <Route path="/dashboard/*" element={<Dashboard />} />
           <Route path="/counsellors" element={<CounsellorPage />} />
+          <Route path="/counsellor-ap-form" element={<CounsellorBooking />} />
         </Routes>
       </div>
     </>
