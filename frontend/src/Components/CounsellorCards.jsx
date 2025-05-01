@@ -12,6 +12,7 @@ const CounsellorCards = () => {
     setTimeout(() => {
       setCounsellors([
         {
+          "counsellorId":"1",
           "name": "Pallavi Bhaskar",
           "qualifications": [
             "MA Psychology",
@@ -38,6 +39,7 @@ const CounsellorCards = () => {
           "image": "/assests/Pallavi_Bhaskar.png"
         },
         {
+          "counsellorId":"2",
           "name": "Divya Dogra",
           "qualifications": [
             "MA Psychology",
@@ -64,6 +66,7 @@ const CounsellorCards = () => {
           "image": "/assests/Divya_Dogra.png"
         },
         {
+          "counsellorId":"3",
           "name": "Harshita Lalwani",
           "qualifications": [
             "MSc. Counselling Psychology"
@@ -99,6 +102,7 @@ const CounsellorCards = () => {
           "image": "/assests/Harshitha_Lalwani.png"
         },
         {
+          "counsellorId":"4",
           "name": "Rebecca Michael",
           "qualifications": [
             "Master's in Counseling Psychology",
@@ -131,6 +135,7 @@ const CounsellorCards = () => {
           "image": "/assests/Rebecca Michael.png"
         },
         {
+          "counsellorId":"5",
           "name": "Kriti Rao",
           "qualifications": [
             "Child Psychologist",
@@ -164,6 +169,7 @@ const CounsellorCards = () => {
           "image": "/assests/Kriti_Rao.png"
         },
         {
+          "counsellorId":"6",
           "name": "Shefali Singh",
           "qualifications": [
             "Bachelor's in Psychology",
@@ -195,6 +201,7 @@ const CounsellorCards = () => {
           "image": "/assests/Shefali_Singh.png"
         },
         {
+          "counsellorId":"7",
           "name": "Ume Sabah",
           "qualifications": [
             "Master's in Clinical Psychology"
@@ -220,6 +227,7 @@ const CounsellorCards = () => {
           "image": "/assests/Ume_Sabah.png"
         },
         {
+          "counsellorId":"8",
           "name": "Utsa Sarkar",
           "qualifications": [
             "Postgraduate Degree in Clinical Psychology",
@@ -247,6 +255,7 @@ const CounsellorCards = () => {
           "image": "/assests/us.png"
         },
         {
+          "counsellorId":"9",
           "name": "Nikita Nath",
           "qualifications": [
             "PhD in Psychology (Ongoing)",
@@ -281,50 +290,47 @@ const CounsellorCards = () => {
     }, 500);
   }, []);
 
-  // Function to format languages based on structure
-  const formatLanguages = (languages) => {
-    if (Array.isArray(languages)) {
-      return languages.join(", ");
-    } else if (typeof languages === 'object') {
-      const allLanguages = [];
-      if (languages.fluent) allLanguages.push(`Fluent: ${languages.fluent.join(", ")}`);
-      if (languages.moderate) allLanguages.push(`Moderate: ${languages.moderate.join(", ")}`);
-      if (languages.basic) allLanguages.push(`Basic: ${languages.basic.join(", ")}`);
-      return allLanguages.join(" | ");
-    }
-    return "";
-  };
-
-  // Function to open modal
-  const openModal = (counsellor) => {
-    setSelectedCounsellor(counsellor);
-    // Prevent background scrolling when modal is open
-    document.body.style.overflow = 'hidden';
-  };
-
-  // Function to close modal
-  const closeModal = () => {
-    setSelectedCounsellor(null);
-    // Restore scrolling
-    document.body.style.overflow = 'auto';
-  };
-
-  // Handle click outside to close modal
-  const handleBackdropClick = (e) => {
-    if (e.target === e.currentTarget) {
-      closeModal();
-    }
-  };
-
-  // Function to handle booking
-  const handleBooking = (counsellor) => {
-    // Navigate to booking form while passing counsellor data
-    navigate("/counsellor-ap-form", { state: { counsellor: counsellor } });
-  };
-
-  // Function to render counsellor image or default avatar
-  const renderCounsellorImage = (counsellor) => {
-    return (
+  
+    // Format languages into a readable string
+    const formatLanguages = (languages) => {
+      if (Array.isArray(languages)) {
+        return languages.join(", ");
+      } else if (typeof languages === 'object') {
+        const allLanguages = [];
+        if (languages.fluent) allLanguages.push(`Fluent: ${languages.fluent.join(", ")}`);
+        if (languages.moderate) allLanguages.push(`Moderate: ${languages.moderate.join(", ")}`);
+        if (languages.basic) allLanguages.push(`Basic: ${languages.basic.join(", ")}`);
+        return allLanguages.join(" | ");
+      }
+      return "";
+    };
+  
+    // Open modal and set selected counsellor
+    const openModal = (counsellor) => {
+      setSelectedCounsellor(counsellor);
+      document.body.style.overflow = 'hidden';  // Disable background scrolling
+    };
+  
+    // Close modal
+    const closeModal = () => {
+      setSelectedCounsellor(null);
+      document.body.style.overflow = 'auto';  // Restore background scrolling
+    };
+  
+    // Handle click outside modal to close it
+    const handleBackdropClick = (e) => {
+      if (e.target === e.currentTarget) {
+        closeModal();
+      }
+    };
+  
+    // Handle booking appointment
+    const handleBooking = (counsellor) => {
+      navigate("/counsellor-ap-form", { state: { counsellor: counsellor } });
+    };
+  
+    // Render counsellor image or default avatar
+    const renderCounsellorImage = (counsellor) => (
       <div className="relative overflow-hidden rounded-lg">
         <img 
           src={counsellor.image || "/api/placeholder/100/100"} 
@@ -337,258 +343,257 @@ const CounsellorCards = () => {
         />
       </div>
     );
-  };
-
-  // Filter counsellors based on search input
-  const filteredCounsellors = counsellors.filter(counsellor => 
-    counsellor.name.toLowerCase().includes(filter.toLowerCase()) ||
-    counsellor.concernsAddressed.some(concern => 
-      concern.toLowerCase().includes(filter.toLowerCase())
-    )
-  );
-
-  return (
-    <div className="bg-pink-50 min-h-screen p-10 md:p-6 lg:p-26 pt-16">
-      {/* Heading and Search */}
-      <div className="max-w-6xl mx-auto mb-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-purple-800 mb-6 scroll-mt-32" id="counsellors-section">
-          Our Counsellors
-        </h2>
-        
-        <div className="relative max-w-md mx-auto mb-8">
-          <input
-            type="text"
-            placeholder="Search by name or specialty..."
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-            className="w-full px-4 py-2 pl-10 pr-4 border border-purple-200 rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-          />
-          <svg 
-            className="absolute left-3 top-2.5 h-5 w-5 text-purple-500" 
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 20 20" 
-            fill="currentColor"
-          >
-            <path 
-              fillRule="evenodd" 
-              d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" 
-              clipRule="evenodd" 
+  
+    // Filter counsellors based on search input
+    const filteredCounsellors = counsellors.filter(counsellor => 
+      counsellor.name.toLowerCase().includes(filter.toLowerCase()) ||
+      counsellor.concernsAddressed.some(concern => 
+        concern.toLowerCase().includes(filter.toLowerCase())
+      )
+    );
+  
+    return (
+      <div className="bg-pink-50 min-h-screen p-10 md:p-6 lg:p-26 pt-16">
+        {/* Heading and Search */}
+        <div className="max-w-6xl mx-auto mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-purple-800 mb-6 scroll-mt-32" id="counsellors-section">
+            Our Counsellors
+          </h2>
+          
+          <div className="relative max-w-md mx-auto mb-8">
+            <input
+              type="text"
+              placeholder="Search by name or specialty..."
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              className="w-full px-4 py-2 pl-10 pr-4 border border-purple-200 rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             />
-          </svg>
+            <svg 
+              className="absolute left-3 top-2.5 h-5 w-5 text-purple-500" 
+              xmlns="http://www.w3.org/2000/svg" 
+              viewBox="0 0 20 20" 
+              fill="currentColor"
+            >
+              <path 
+                fillRule="evenodd" 
+                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" 
+                clipRule="evenodd" 
+              />
+            </svg>
+          </div>
         </div>
-      </div>
-
-      {/* Loading State */}
-      {loading ? (
-        <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-700"></div>
-        </div>
-      ) : (
-        <>
-          {/* No Results */}
-          {filteredCounsellors.length === 0 && filter && (
-            <div className="text-center py-10">
-              <p className="text-gray-600">No counsellors found matching "{filter}"</p>
-              <button 
-                onClick={() => setFilter("")}
-                className="mt-2 text-purple-600 hover:text-purple-800"
-              >
-                Clear search
-              </button>
-            </div>
-          )}
-
-          {/* Cards Container */}
-          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCounsellors.map((counsellor, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-              >
-                <div className="p-5">
-                  <div className="flex items-start gap-4 mb-4">
-                    {renderCounsellorImage(counsellor)}
-                    <div>
-                      <h2 className="text-lg font-bold text-purple-800">{counsellor.name}</h2>
-                      <p className="text-sm text-gray-600">{counsellor.experience} experience</p>
-                      <p className="text-sm text-gray-600 mt-1">
-                        {counsellor.qualifications[0]}
+  
+        {/* Loading State */}
+        {loading ? (
+          <div className="flex justify-center items-center h-64">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-700"></div>
+          </div>
+        ) : (
+          <>
+            {/* No Results */}
+            {filteredCounsellors.length === 0 && filter && (
+              <div className="text-center py-10">
+                <p className="text-gray-600">No counsellors found matching "{filter}"</p>
+                <button 
+                  onClick={() => setFilter("")}
+                  className="mt-2 text-purple-600 hover:text-purple-800"
+                >
+                  Clear search
+                </button>
+              </div>
+            )}
+  
+            {/* Cards Container */}
+            <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredCounsellors.map((counsellor, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
+                >
+                  <div className="p-5">
+                    <div className="flex items-start gap-4 mb-4">
+                      {renderCounsellorImage(counsellor)}
+                      <div>
+                        <h2 className="text-lg font-bold text-purple-800">{counsellor.name}</h2>
+                        <p className="text-sm text-gray-600">{counsellor.experience} experience</p>
+                        <p className="text-sm text-gray-600 mt-1">
+                          {counsellor.qualifications[0]}
+                        </p>
+                      </div>
+                    </div>
+  
+                    <div className="mb-4">
+                      <p className="text-sm text-gray-700 line-clamp-2 mb-3">
+                        {counsellor.shortBio.split(' ').slice(0, 20).join(' ')}...
+                      </p>
+                      
+                      <div className="flex flex-wrap gap-2 mb-2">
+                        {counsellor.concernsAddressed.slice(0, 3).map((concern, i) => (
+                          <span
+                            key={i}
+                            className="bg-pink-100 text-xs px-2 py-1 rounded-full text-pink-800"
+                          >
+                            {concern}
+                          </span>
+                        ))}
+                        {counsellor.concernsAddressed.length > 3 && (
+                          <span className="text-xs text-gray-500 flex items-center">
+                            +{counsellor.concernsAddressed.length - 3} more
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm text-gray-700">
+                        Speaks: <span className="text-gray-900">{formatLanguages(counsellor.languages)}</span>
                       </p>
                     </div>
+  
+                    <div className="flex justify-between items-center">
+                      <button 
+                        onClick={() => openModal(counsellor)}
+                        className="text-sm text-purple-600 hover:text-purple-800 font-medium"
+                      >
+                        View Profile
+                      </button>
+                      <button 
+                        className="px-4 py-2 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 transition shadow-sm hover:shadow"
+                        onClick={() => handleBooking(counsellor)}
+                      >
+                        Book Now
+                      </button>
+                    </div>
                   </div>
-
-                  <div className="mb-4">
-                    <p className="text-sm text-gray-700 line-clamp-2 mb-3">
-                      {counsellor.shortBio.split(' ').slice(0, 20).join(' ')}...
-                    </p>
-                    
-                    <div className="flex flex-wrap gap-2 mb-2">
-                      {counsellor.concernsAddressed.slice(0, 3).map((concern, i) => (
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+  
+        {/* Modal */}
+        {selectedCounsellor && (
+          <div 
+            className="fixed inset-0 top-20 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-black/30 transition-opacity"
+            onClick={handleBackdropClick}
+          >
+            <div 
+              className="relative bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close button */}
+              <button 
+                className="absolute top-4 right-4 p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition z-10"
+                onClick={closeModal}
+                aria-label="Close modal"
+              >
+                <svg 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  width="20" 
+                  height="20" 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  className="text-gray-700"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+  
+              {/* Hero section with image */}
+              <div className="relative h-40 bg-gradient-to-r from-purple-500 to-pink-500">
+                <div className="absolute -bottom-12 left-6 border-4 border-white rounded-lg overflow-hidden shadow-lg">
+                  <img 
+                    src={selectedCounsellor.image || "/api/placeholder/120/120"} 
+                    alt={selectedCounsellor.name}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = "/api/placeholder/120/120";
+                    }}
+                    className="w-28 h-28 object-cover"
+                  />
+                </div>
+              </div>
+  
+              <div className="px-6 pt-16 pb-6">
+                {/* Header */}
+                <div className="mb-6">
+                  <h2 className="text-2xl font-bold text-purple-800">{selectedCounsellor.name}</h2>
+                  <p className="text-sm text-gray-600 mt-1">{selectedCounsellor.experience} experience</p>
+                  <p className="text-sm font-medium text-purple-600 mt-1">
+                    {selectedCounsellor.qualifications[0]}
+                    {selectedCounsellor.qualifications.length > 1 && ` +${selectedCounsellor.qualifications.length - 1} more`}
+                  </p>
+                </div>
+  
+                {/* Content */}
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-semibold text-purple-700 text-lg">About</h3>
+                    <p className="text-gray-700 mt-2">{selectedCounsellor.longBio}</p>
+                  </div>
+  
+                  <div>
+                    <h3 className="font-semibold text-purple-700 text-lg">Qualifications</h3>
+                    <ul className="text-gray-700 list-disc pl-5 mt-2 space-y-1">
+                      {selectedCounsellor.qualifications.map((qual, i) => (
+                        <li key={i}>{qual}</li>
+                      ))}
+                    </ul>
+                  </div>
+  
+                  <div>
+                    <h3 className="font-semibold text-purple-700 text-lg">Areas of Expertise</h3>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      {selectedCounsellor.concernsAddressed.map((concern, i) => (
                         <span
                           key={i}
-                          className="bg-pink-100 text-xs px-2 py-1 rounded-full text-pink-800"
+                          className="bg-pink-100 text-sm px-3 py-1 rounded-full text-pink-800"
                         >
                           {concern}
                         </span>
                       ))}
-                      {counsellor.concernsAddressed.length > 3 && (
-                        <span className="text-xs text-gray-500 flex items-center">
-                          +{counsellor.concernsAddressed.length - 3} more
-                        </span>
-                      )}
                     </div>
-                    <p className="text-sm text-gray-700">
-                      Speaks: <span className="text-gray-900">{formatLanguages(counsellor.languages)}</span>
-                    </p>
                   </div>
-
-                  <div className="flex justify-between items-center">
-                    <button 
-                      onClick={() => openModal(counsellor)}
-                      className="text-sm text-purple-600 hover:text-purple-800 font-medium"
-                    >
-                      View Profile
-                    </button>
-                    <button 
-                      className="px-4 py-2 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 transition shadow-sm hover:shadow"
-                      onClick={() => handleBooking(counsellor)}
-                    >
-                      Book Now
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-
-      {/* Modal */}
-      {selectedCounsellor && (
-        <div 
-          className="fixed inset-0 top-20 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-black/30 transition-opacity"
-          onClick={handleBackdropClick}
-        >
-          <div 
-            className="relative bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close button */}
-            <button 
-              className="absolute top-4 right-4 p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition z-10"
-              onClick={closeModal}
-              aria-label="Close modal"
-            >
-              <svg 
-                xmlns="http://www.w3.org/2000/svg" 
-                width="20" 
-                height="20" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
-                className="text-gray-700"
-              >
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
-
-            {/* Hero section with image */}
-            <div className="relative h-40 bg-gradient-to-r from-purple-500 to-pink-500">
-              <div className="absolute -bottom-12 left-6 border-4 border-white rounded-lg overflow-hidden shadow-lg">
-                <img 
-                  src={selectedCounsellor.image || "/api/placeholder/120/120"} 
-                  alt={selectedCounsellor.name}
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = "/api/placeholder/120/120";
-                  }}
-                  className="w-28 h-28 object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="px-6 pt-16 pb-6">
-              {/* Header */}
-              <div className="mb-6">
-                <h2 className="text-2xl font-bold text-purple-800">{selectedCounsellor.name}</h2>
-                <p className="text-sm text-gray-600 mt-1">{selectedCounsellor.experience} experience</p>
-                <p className="text-sm font-medium text-purple-600 mt-1">
-                  {selectedCounsellor.qualifications[0]}
-                  {selectedCounsellor.qualifications.length > 1 && ` +${selectedCounsellor.qualifications.length - 1} more`}
-                </p>
-              </div>
-
-              {/* Content */}
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-semibold text-purple-700 text-lg">About</h3>
-                  <p className="text-gray-700 mt-2">{selectedCounsellor.longBio}</p>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-purple-700 text-lg">Qualifications</h3>
-                  <ul className="text-gray-700 list-disc pl-5 mt-2 space-y-1">
-                    {selectedCounsellor.qualifications.map((qual, i) => (
-                      <li key={i}>{qual}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-purple-700 text-lg">Areas of Expertise</h3>
-                  <div className="flex flex-wrap gap-2 mt-2">
-                    {selectedCounsellor.concernsAddressed.map((concern, i) => (
-                      <span
-                        key={i}
-                        className="bg-pink-100 text-sm px-3 py-1 rounded-full text-pink-800"
-                      >
-                        {concern}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-purple-700 text-lg">Languages</h3>
-                  <p className="text-gray-700 mt-2">{formatLanguages(selectedCounsellor.languages)}</p>
-                </div>
-                
-                {selectedCounsellor.hobbies && (
+  
                   <div>
-                    <h3 className="font-semibold text-purple-700 text-lg">Personal Interests</h3>
-                    <p className="text-gray-700 mt-2">{selectedCounsellor.hobbies}</p>
+                    <h3 className="font-semibold text-purple-700 text-lg">Languages</h3>
+                    <p className="text-gray-700 mt-2">{formatLanguages(selectedCounsellor.languages)}</p>
                   </div>
-                )}
-              </div>
-
-              {/* Footer */}
-              <div className="mt-8 pt-4 border-t border-gray-200">
-                <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-                  <div className="text-sm text-gray-600">
-                    <p>Available for online and in-person sessions</p>
-                    <p className="mt-1">Next available slot: <span className="font-medium">Tomorrow</span></p>
+                  
+                  {selectedCounsellor.hobbies && (
+                    <div>
+                      <h3 className="font-semibold text-purple-700 text-lg">Personal Interests</h3>
+                      <p className="text-gray-700 mt-2">{selectedCounsellor.hobbies}</p>
+                    </div>
+                  )}
+                </div>
+  
+                {/* Footer */}
+                <div className="mt-8 pt-4 border-t border-gray-200">
+                  <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div className="text-sm text-gray-600">
+                      <p>Available for online and in-person sessions</p>
+                      <p className="mt-1">Next available slot: <span className="font-medium">Tomorrow</span></p>
+                    </div>
+                    <button 
+                      className="w-full sm:w-auto px-6 py-3 bg-purple-600 text-white font-bold rounded-lg hover:bg-purple-700 transition shadow-md hover:shadow-lg"
+                      onClick={() => {
+                        handleBooking(selectedCounsellor);
+                        closeModal();
+                      }}
+                    >
+                      Book Appointment
+                    </button>
                   </div>
-                  <button 
-                    className="w-full sm:w-auto px-6 py-3 bg-purple-600 text-white font-bold rounded-lg hover:bg-purple-700 transition shadow-md hover:shadow-lg"
-                    onClick={() => {
-                      handleBooking(selectedCounsellor);
-                      closeModal();
-                    }}
-                  >
-                    Book Appointment
-                  </button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
-  );
-};
-
-export default CounsellorCards;
+        )}
+      </div>
+    );
+  };
+  
+  export default CounsellorCards;

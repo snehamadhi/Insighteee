@@ -1,21 +1,5 @@
-from sqlalchemy import Column, Integer, Text
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy import Column, Integer, String, Date, Time, Text
 from database import Base
-
-class Counsellor(Base):
-    __tablename__ = 'counsellors'
-
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(Text, index=True)
-    qualification = Column(Text, index=True)
-    experience = Column(Text, index=True)
-    # short_bio = Column(Text, index=True)
-    # long_bio = Column(Text, index=True)
-    concerns = Column(Text, index=True)   # ← FIXED
-    languages = Column(Text, index=True)  # ← FIXED
-    # hobbies = Column(Text, index=True)
-    linkedin = Column(Text, index=True)
-    photo = Column(Text, index=True)
 
 class bookAppointment(Base):
     __tablename__ = 'book_appointment'
@@ -33,3 +17,17 @@ class contactForm(Base):
     email = Column(Text, index=True)
     phone = Column(Text, index=True)
     message = Column(Text, index=True)
+
+class Appointment(Base):
+    __tablename__ = 'appointments'
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, index=True)
+    phone_num = Column(String)
+    email = Column(String)
+    # counsellorId = Column(Integer)
+    counsellorName = Column(String)
+    address = Column(String)
+    date = Column(Date)
+    time = Column(Time)
+    

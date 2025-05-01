@@ -12,7 +12,7 @@ const CounsellingApForm = () => {
     name: "",
     phone_num: "",
     email: "",
-    counsellorId: counsellorId || "",
+    // counsellorId: counsellorId || "",
     counsellorName: counsellor?.name || "",
     address: "",
     date: "",
@@ -202,9 +202,9 @@ const CounsellingApForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    console.log(appointment)
     // Validation
-    if (!appointment.name || !appointment.phone_num || !appointment.email || 
-        !appointment.counsellorId || !appointment.date || !appointment.time) {
+    if (!appointment.name || !appointment.phone_num || !appointment.email || !appointment.date || !appointment.time) {
       setErrorMessage("Please fill all required fields.");
       return;
     }
@@ -248,22 +248,46 @@ const CounsellingApForm = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-white to-pink-50 px-4 md:px-20 py-26">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-tight text-center mb-6">
-          Book a session with
-          <br />
-          <span className="text-purple-600">{appointment.counsellorName}</span>
-        </h1>
-        
-        {appointment.counsellorName && (
-          <div className="text-center mb-10">
-            <p className="text-lg text-gray-600">
-              Expert in children's behavioral psychology and special education
-            </p>
-          </div>
-        )}
+  <div className="max-w-6xl mx-auto">
+    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-tight text-center mb-6">
+      Book a session with
+      <br />
+      <span className="text-purple-600">{appointment.counsellorName}</span>
+    </h1>
+    
+    {appointment.counsellorName && (
+      <div className="text-center mb-10">
+        <p className="text-lg text-gray-600">
+          Expert in children's behavioral psychology and special education
+        </p>
+      </div>
+    )}
 
-        <div className="flex flex-col lg:flex-row gap-8">
+    {isSubmitted ? (
+      <div className="flex flex-col items-center justify-center py-20">
+        <svg
+          className="w-20 h-20 text-green-500 mb-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M5 13l4 4L19 7"
+          />
+        </svg>
+        <h2 className="text-2xl font-semibold text-green-700 mb-2">Appointment Booked!</h2>
+        <p className="text-gray-600 text-center">
+          Your session with <span className="font-medium">{appointment.counsellorName}</span> has been scheduled.
+          <br />
+          We’ll contact you shortly for confirmation.
+        </p>
+      </div>
+    ) : (
+      <>
+        <div className="flex flex-wrap">
           {/* Left Side - Calendar */}
           <div className="w-full lg:w-1/2 bg-white rounded-2xl shadow-xl p-6">
             <h2 className="text-xl font-semibold text-gray-800 mb-6">
@@ -296,7 +320,7 @@ const CounsellingApForm = () => {
                     <div className="grid grid-cols-7 gap-2 mt-2">
                       {dates.slice(7, 14).map((dateObj, index) => (
                         <div 
-                          key={index + 7} 
+                          key={index} 
                           className={`cursor-pointer rounded-lg p-2 flex flex-col items-center justify-center ${
                             selectedDate === dateObj.formatted 
                               ? 'bg-purple-600 text-white' 
@@ -314,206 +338,108 @@ const CounsellingApForm = () => {
                 
                 {/* Time selection */}
                 {selectedDate && (
-                  <div>
+                  <div className="mb-6">
                     <h3 className="text-sm font-medium text-gray-500 mb-3">SELECT TIME</h3>
-                    {availableTimes.length > 0 ? (
-                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                        {availableTimes.map((time, index) => (
-                          <div
-                            key={index}
-                            className={`cursor-pointer rounded-lg p-2 text-center ${
-                              appointment.time === time 
-                                ? 'bg-purple-600 text-white' 
-                                : 'bg-gray-100 hover:bg-purple-100'
-                            }`}
-                            onClick={() => handleTimeSelect(time)}
-                          >
-                            {time}
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-gray-500 italic">No available times for this date.</p>
-                    )}
+                    <div className="grid grid-cols-3 gap-2">
+                      {availableTimes.map((time, index) => (
+                        <div 
+                          key={index} 
+                          className={`cursor-pointer rounded-lg p-2 flex items-center justify-center ${
+                            appointment.time === time 
+                              ? 'bg-purple-600 text-white' 
+                              : 'hover:bg-purple-100'
+                          }`}
+                          onClick={() => handleTimeSelect(time)}
+                        >
+                          {time}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
               </>
             ) : (
-              <div className="text-center py-8">
-                <p className="text-gray-500">No available dates for this counsellor in the next 30 days.</p>
-                <p className="text-sm text-gray-400 mt-2">Please contact us directly to schedule an appointment.</p>
-              </div>
+              <p className="text-center text-sm text-gray-500">No available dates this month</p>
             )}
-
-            {/* Counsellor Information */}
-            <div className="mt-8">
-              <h3 className="text-sm font-medium text-gray-500 mb-3">COUNSELLOR INFO</h3>
-              <div className="bg-gray-50 rounded-xl p-4">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                    <span className="text-purple-600 font-bold text-lg">
-                      {appointment.counsellorName.charAt(0)}
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-gray-800">{appointment.counsellorName}</h4>
-                    <p className="text-sm text-gray-500">Child Psychology Specialist</p>
-                  </div>
-                </div>
-                <p className="text-sm text-gray-600 mt-2">
-                  Sessions typically last 45-60 minutes. Please arrive 10 minutes early for your first appointment.
-                </p>
-              </div>
-            </div>
-
-            {/* Contact Information */}
-            <div className="mt-6">
-              <h3 className="text-sm font-medium text-gray-500 mb-3">CONTACT INFO</h3>
-              <div className="text-sm text-gray-800 space-y-2">
-                <p>
-                  <strong>General Enquiries:</strong>{" "}
-                  <a href="tel:+918050072920" className="text-blue-600 underline">
-                    +91 8050072920
-                  </a>
-                </p>
-                <p className="flex items-center gap-2">
-                  <strong>Counselling Support:</strong>
-                  <a
-                    href="https://wa.me/918050072920"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1"
-                  >
-                    <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
-                      alt="WhatsApp"
-                      className="w-5 h-5"
-                    />
-                    <span className="text-green-600 font-semibold">WhatsApp</span>
-                  </a>
-                </p>
-              </div>
-            </div>
           </div>
-
-          {/* Right Side - Form */}
-          <div className="w-full lg:w-1/2">
-            {!isSubmitted ? (
-              <form
-                className="bg-white rounded-2xl shadow-xl p-6 md:p-8 space-y-5"
-                onSubmit={handleSubmit}
-              >
-                <div className="space-y-1">
-                  <label className="text-sm text-gray-600">Your Name*</label>
-                  <input
-                    type="text"
-                    placeholder="Enter your full name"
-                    name="name"
-                    value={appointment.name}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-sm text-gray-600">Phone Number*</label>
-                  <input
-                    type="tel"
-                    placeholder="Enter your phone number"
-                    name="phone_num"
-                    value={appointment.phone_num}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-sm text-gray-600">Email Address*</label>
-                  <input
-                    type="email"
-                    placeholder="Enter your email address"
-                    name="email"
-                    value={appointment.email}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-sm text-gray-600">Counsellor</label>
-                  <div className="bg-gray-100 px-4 py-3 rounded-xl text-sm text-gray-700 font-medium">
-                    {appointment.counsellorName || "No counsellor selected"}
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-sm text-gray-600">Service Address*</label>
-                  <textarea
-                    placeholder="Complete service address with pincode"
-                    name="address"
-                    value={appointment.address}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-pink-50 text-sm outline-none focus:ring-2 focus:ring-pink-300 min-h-[80px]"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-sm text-gray-600">Session Details</label>
-                  <div className="bg-gray-100 px-4 py-3 rounded-xl text-sm flex justify-between">
-                    <span>
-                      {appointment.date ? new Date(appointment.date).toLocaleDateString('en-US', { 
-                        weekday: 'short', 
-                        month: 'long', 
-                        day: 'numeric' 
-                      }) : 'No date selected'}
-                    </span>
-                    <span>{appointment.time || 'No time selected'}</span>
-                  </div>
-                </div>
-
-                {errorMessage && (
-                  <p className="text-red-500 text-sm">{errorMessage}</p>
-                )}
-
+          
+          {/* Right Side - Personal Information Form */}
+          <div className="w-full lg:w-1/2 bg-white rounded-2xl shadow-xl p-6 mt-6 lg:mt-0">
+            <h2 className="text-xl font-semibold text-gray-800 mb-6">
+              Personal Information
+            </h2>
+            
+            <form onSubmit={handleSubmit}>
+              <div className="mb-4">
+                <label htmlFor="name" className="block text-sm font-medium text-gray-600 mb-2">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={appointment.name}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md"
+                  required
+                />
+              </div>
+              
+              <div className="mb-4">
+                <label htmlFor="phone_num" className="block text-sm font-medium text-gray-600 mb-2">Phone Number</label>
+                <input
+                  type="text"
+                  id="phone_num"
+                  name="phone_num"
+                  value={appointment.phone_num}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md"
+                  required
+                />
+              </div>
+              
+              <div className="mb-4">
+                <label htmlFor="email" className="block text-sm font-medium text-gray-600 mb-2">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={appointment.email}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md"
+                  required
+                />
+              </div>
+              
+              <div className="mb-4">
+                <label htmlFor="address" className="block text-sm font-medium text-gray-600 mb-2">Address</label>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  value={appointment.address}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md"
+                  required
+                />
+              </div>
+              
+              {errorMessage && <div className="text-red-500 text-sm mb-4">{errorMessage}</div>}
+              
+              <div className="flex justify-end">
                 <button
                   type="submit"
-                  disabled={!appointment.date || !appointment.time}
-                  className={`w-full py-3 rounded-full text-lg font-medium ${
-                    !appointment.date || !appointment.time
-                      ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                      : 'bg-purple-600 text-white hover:bg-purple-700 transition'
-                  }`}
+                  className="bg-purple-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-purple-700"
                 >
-                  Book Session
+                  Submit
                 </button>
-              </form>
-            ) : (
-              <div className="bg-white rounded-2xl shadow-xl p-8 flex flex-col items-center justify-center min-h-[400px]">
-                <div className="text-6xl text-green-600">✔</div>
-                <h2 className="text-xl text-gray-800 mt-4 text-center">Thank you! Your appointment is confirmed.</h2>
-                <p className="text-gray-600 mt-2 text-center">We will send you a confirmation email shortly.</p>
-                <div className="mt-6 bg-gray-100 p-4 rounded-xl w-full">
-                  <p className="font-medium text-gray-800">Appointment Details:</p>
-                  <p className="text-gray-600">
-                    {appointment.date ? new Date(appointment.date).toLocaleDateString('en-US', { 
-                      weekday: 'long', 
-                      year: 'numeric',
-                      month: 'long', 
-                      day: 'numeric' 
-                    }) : ''} at {appointment.time}
-                  </p>
-                  <p className="text-gray-600">Counsellor: {appointment.counsellorName}</p>
-                </div>
               </div>
-            )}
+            </form>
           </div>
         </div>
-      </div>
-    </div>
+      </>
+    )}
+  </div>
+</div>
+
   );
 };
 
