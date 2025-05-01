@@ -466,7 +466,7 @@ const CounsellorCards = () => {
       {/* Modal */}
       {selectedCounsellor && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-black/30 transition-opacity"
+          className="fixed inset-0 top-20 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-black/30 transition-opacity"
           onClick={handleBackdropClick}
         >
           <div 
