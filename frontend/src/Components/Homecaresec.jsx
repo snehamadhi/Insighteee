@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link ,useNavigate} from "react-router-dom";
 import React from "react";
 
 const services = [
@@ -58,6 +58,7 @@ const services = [
 ];
 
 const ChildcareHeroPage = () => {
+  const navigate = useNavigate();
   return (
     <div className="bg-gradient-to-b from-pink-100 via-purple-100 to-pink-50 min-h-screen">
       {/* Hero Section */}
@@ -199,7 +200,7 @@ const ChildcareHeroPage = () => {
             ))}
           </ul>
         </div>
-        <button className={`font-semibold py-2 px-4 rounded ${service.buttonColor}`}>
+        <button onClick={()=> navigate("/appform")} className={`font-semibold py-2 px-4 rounded ${service.buttonColor}`}>
           Enquire Now
         </button>
       </div>

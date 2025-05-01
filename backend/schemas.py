@@ -1,4 +1,28 @@
 from pydantic import BaseModel
+from datetime import date, time
+
+class AppointmentBase(BaseModel):
+    name: str
+    phone_num: str
+    email: str
+    # counsellorId: int
+    counsellorName: str
+    address: str
+    date: date
+    time: time
+
+    class Config:
+        orm_mode = True
+
+class AppointmentCreate(AppointmentBase):
+    pass
+
+class AppointmentResponse(AppointmentBase):
+    id: int
+
+    class Config:
+        orm_mode = True
+
 
 class ContactUsCreate(BaseModel):
     name: str
@@ -23,19 +47,3 @@ class BookAppointment(BookAppointmentCreate):
     class Config:
         orm_mode = True
 
-class CounsellorSchema(BaseModel):
-    id:int
-    name: str
-    qualification: str
-    experience: str
-    # short_bio: str
-    # long_bio: str
-    concerns: str
-    languages: str
-    # hobbies: str
-    linkedin: str
-    photo: str
-
-    class Config:
-        orm_mode = True
-    

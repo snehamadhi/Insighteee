@@ -12,8 +12,9 @@ import Counselling from "./Pages/Counselling";
 import AppForm from "./Pages/AppForm";
 import Dashboard from "./Pages/Dashboard";
 import ScrollToTop from "./Components/ScrollToTop";
-import Counselors from "./Pages/Counselors";
-// import Counselors from "./Pages/Counselors";
+import CounsellorPage from "./Pages/CounsellorPage";
+import CounsellorBooking from "./Pages/CounsellorBooking";
+
 
 function App() {
   const location = useLocation();
@@ -22,24 +23,26 @@ function App() {
   const hideNavbar = location.pathname.startsWith("/dashboard");
 
   return (
-    // <div className="App">
-    //   {!hideNavbar && <Navbar />}
-    //   <ScrollToTop />
+    <>
+      <div className="App">
+        {!hideNavbar && <Navbar />}
+        <ScrollToTop />
 
-    //   <Routes>
-    //     <Route path="/" element={<Home />} />
-    //     <Route path="/about" element={<About />} />
-    //     <Route path="/blogs" element={<Blog />} />
-    //     <Route path="/homecare" element={<Homecare />} />
-    //     <Route path="/shadow-teaching" element={<ShadowTeaching />} />
-    //     <Route path="/contact-us" element={<Contacts />} />
-    //     <Route path="/counselling" element={<Counselling />} />
-    //     {/* <Route path="/counselors" element={<Counselors />} /> */}
-    //     <Route path="/appform" element={<AppForm />} />
-    //     <Route path="/dashboard/*" element={<Dashboard />} />
-    //   </Routes>
-    // </div>
-    <Counselors />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/blogs" element={<Blog />} />
+          <Route path="/homecare" element={<Homecare />} />
+          <Route path="/shadow-teaching" element={<ShadowTeaching />} />
+          <Route path="/contact-us" element={<Contacts />} />
+          <Route path="/counselling" element={<Counselling />} /> 
+          <Route path="/appform" element={<AppForm />} />
+          <Route path="/dashboard/*" element={<Dashboard />} />
+          <Route path="/counsellors" element={<CounsellorPage />} />
+          <Route path="/counsellor-ap-form" element={<CounsellorBooking />} />
+        </Routes>
+      </div>
+    </>
   );
 }
 
