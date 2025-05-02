@@ -3,3 +3,4 @@ uvicorn
 sqlalchemy
 dotenv
 psycopg2
+httpx
