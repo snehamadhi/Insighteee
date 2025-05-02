@@ -31,7 +31,7 @@ const BookApForm = () => {
     setErrorMessage(""); // Clear any previous errors
 
     try {
-      const res = await fetch("http://localhost:8000/book-appointment/", {
+      const res = await fetch("https://insighte-etbt.onrender.com/book-appointment/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

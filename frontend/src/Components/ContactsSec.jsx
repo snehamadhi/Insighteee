@@ -18,7 +18,7 @@ export default function Contacts() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:8000/contact-us/", {
+      const res = await fetch("https://insighte-etbt.onrender.com/contact-us/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

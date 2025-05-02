@@ -33,7 +33,7 @@ const CounsellingApForm = () => {
         try {
           setIsLoading(true);
           // Replace with your actual API endpoint
-          const response = await fetch(`http://localhost:8000/counsellors/${counsellorId}`);
+          const response = await fetch(`https://insighte-etbt.onrender.com/counsellors/${counsellorId}`);
           if (response.ok) {
             const data = await response.json();
             setAppointment(prev => ({
@@ -212,7 +212,7 @@ const CounsellingApForm = () => {
     setErrorMessage(""); // Clear any previous errors
 
     try {
-      const res = await fetch("http://localhost:8000/book-counselling-appointment/", {
+      const res = await fetch("https://insighte-etbt.onrender.com/book-counselling-appointment/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
