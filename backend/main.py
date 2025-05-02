@@ -65,19 +65,3 @@ async def book_appointment(data: BookAppointmentCreate, db: Session = Depends(ge
     db.commit()
     db.refresh(new_entry)
     return new_entry
-
-WEBFLOW_API_URL = "https://api.webflow.com/collections/64d44749f09e4c0aa5eb9cf4/items"
-WEBFLOW_API_KEY = "b0d263715e3ba63858eba433abd345e33d031de30a4f7be93b86af3758bac4d3"
-
-@app.get("/api/blogs")
-async def get_blogs():
-    async with httpx.AsyncClient() as client:
-        response = await client.get(
-            WEBFLOW_API_URL,
-            headers={
-                "Authorization": f"Bearer {WEBFLOW_API_KEY}",
-                "accept-version": "1.0.0",
-            },
-        )
-        response.raise_for_status()  # Ensure the request was successful
-        return response.json()
