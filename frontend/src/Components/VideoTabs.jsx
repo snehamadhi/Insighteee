@@ -1,23 +1,21 @@
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const videoData = [
   {
-    title: "Preview a class",
+    title: "Why Insighte?",
     description:
-      "Insighte teacher, Tammy, sparks creativity in the classroom during a live video class.",
-    videoUrl: "https://www.youtube.com/embed/xyz123",
+      "Insighte empowers children by offering tailored mental health support that respects their individuality and unique experiences. We believe that early, personalized care can reshape a child's developmental journey. Our team works collaboratively with caregivers and educators to ensure interventions are compassionate, practical, and rooted in real-world environments—whether at home, in the classroom, or online. By fostering emotional resilience and confidence, we help children thrive where they live and learn.",
   },
   {
-    title: "Reignite their love of learning",
+    title: "Our Approach",
     description:
-      "See how Insighte classes inspire curiosity and engagement among students.",
-    videoUrl: "https://www.youtube.com/embed/abc456",
+      "At Insighte, we follow a neuro-affirmative, child-centered approach that celebrates neurological differences rather than viewing them as deficits. Our work is deeply collaborative—we engage families, schools, and support networks to co-create meaningful care plans. These plans are built on the child's strengths, interests, and communication style. We aim to empower children to make choices, express themselves, and build autonomy in a nurturing and respectful environment.",
   },
   {
-    title: "Learn how Insighte works",
+    title: "Our Workflow",
     description:
-      "Discover how Insighte connects passionate teachers with eager learners worldwide.",
-    videoUrl: "https://www.youtube.com/embed/def789",
+      "Our services begin with an in-depth consultation where we understand the child's background, current challenges, and family goals. Based on this, we craft a personalized plan that may include in-home therapeutic support, school-based interventions, and remote counseling. Every phase of the journey is supported by a dedicated care coordinator who ensures consistency, tracks progress, and adapts the plan as the child's needs evolve. Our goal is long-term impact, built on trust, transparency, and teamwork.",
   },
 ];
 
@@ -25,9 +23,9 @@ const VideoTabs = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div className="h-screen w-full bg-gradient-to-r from-pink-300 via-purple-400 to-pink-300 flex flex-col justify-center items-center px-6">
+    <div className="min-h-screen w-full bg-gradient-to-r from-pink-300 via-purple-400 to-pink-300 flex flex-col justify-center items-center px-6 pt-4 pb-12">
       {/* Title */}
-      <h2 className="text-4xl font-bold text-center text-white drop-shadow-lg mb-12">
+      <h2 className="text-8xl font-bold text-center text-white drop-shadow-lg mb-26 ">
         Insighte in Action
       </h2>
 
@@ -45,23 +43,24 @@ const VideoTabs = () => {
               }`}
             >
               {item.title}
-              {activeIndex === index && (
-                <p className="text-sm text-gray-700 mt-2">{item.description}</p>
-              )}
             </button>
           ))}
         </div>
 
-        {/* Video Display */}
+        {/* Description Display with animation */}
         <div className="w-full md:w-2/3">
-          <div className="relative w-full h-80 md:h-[450px] bg-gray-900 rounded-lg overflow-hidden shadow-xl">
-            <iframe
-              src={videoData[activeIndex].videoUrl}
-              title="Insighte Video"
-              allowFullScreen
-              className="w-full h-full"
-            ></iframe>
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIndex}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+              className="bg-white bg-opacity-90 rounded-xl shadow-2xl p-8 text-lg text-gray-800 leading-relaxed"
+            >
+              {videoData[activeIndex].description}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>

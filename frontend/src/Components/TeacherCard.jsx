@@ -9,7 +9,7 @@ const teachers = [
   {
     name: "Shaima Nathalia D'Sa",
     title: "Lead Child Psychologist",
-    image: "/assets/image2.jpeg",
+    image: "/assests/Screenshot 2025-05-02 at 2.34.30 PM.png",
   },
   {
     name: "Anusha Alva",
