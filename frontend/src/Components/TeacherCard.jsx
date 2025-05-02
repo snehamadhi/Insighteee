@@ -3,7 +3,7 @@ import React from "react";
 const teachers = [
   {
     name: "Nikita Nath",
-    title: "Literacy & Math Tutor (Dyslexia, Dyscalculia)",
+    title: "Head of Counselling)",
     image: "/assests/Nikita_Nath.png",
   },
   {
@@ -13,12 +13,12 @@ const teachers = [
   },
   {
     name: "Anusha Alva",
-    title: "Your Rocket Science, STEM, & Historic Leadership",
+    title: "Child Psychologist",
     image: "/assests/anushaalva.jpg",
   },
   {
     name: "Trisha Senthil",
-    title: "Academic meets Creative: An educator of many layers",
+    title: "Child Psychologist",
     image: "/assests/thrisha.png",
   },
 ];

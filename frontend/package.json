@@ -12,6 +12,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.0.17",
     "axios": "^1.9.0",
+    "firebase-tools": "^14.2.2",
     "frameloop": "^1.0.0",
     "framer-motion": "^12.9.2",
     "lucide-react": "^0.487.0",
