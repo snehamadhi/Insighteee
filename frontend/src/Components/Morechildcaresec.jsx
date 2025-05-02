@@ -4,7 +4,7 @@ const MoreChildcareExpertsSection = () => {
   const [showAll, setShowAll] = useState(false);
 
   const experts = [
-      {
+    {
       name: "Praneesha Preman T",
       role: "Child Psychologist",
       image: "/assests/praneesha.jpg",
@@ -24,6 +24,13 @@ const MoreChildcareExpertsSection = () => {
       image: "/assests/rushali.jpg",
       description:
         "Rushali holds a Masters in Psychology. Her work approach is based on using a multisensory approach for children with ADHD, Autism, Learning Disability at schools.",
+    },
+    {
+      name: "Anusha Alva",
+      role: "Child Psychologist",
+      image: "/assests/anushaalva.jpg",
+      description:
+        "Anusha holds a Masters in Psychology and follows a child friendly and holistic approach in her sessions. She works with clients in building life skills that could help them thrive in life.",
     },
     {
       name: "Chitra Shekar",

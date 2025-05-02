@@ -7,6 +7,7 @@ from schemas import BookAppointmentCreate, BookAppointment as AppointmentSchema
 from schemas import AppointmentCreate, AppointmentResponse
 from fastapi.middleware.cors import CORSMiddleware
 import models 
+import httpx
 
 
 app=FastAPI()
