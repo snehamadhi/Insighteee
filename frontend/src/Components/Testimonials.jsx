@@ -3,29 +3,29 @@ import React, { useEffect, useRef } from "react";
 const testimonials = [
   {
     quote:
-      "The flexibility of Outschool has been a game-changer. The instructors have a remarkable ability to make learning fun and interactive, keeping our child fully engaged throughout the lessons.",
-    name: "Xaviera",
+    "We started working with Insighte 3 months ago after Aadya went through a cochlear implant surgery. The last few months have been extremely productive and filled with aha moments for Aadya and us. She's been able to quickly catch up on concepts and ideas that were inaccessible to her so far.",
+    name: "Sameera",
     role: "Parent",
     iconColor: "text-purple-700",
   },
   {
     quote:
-      "Outschool has something for everyone. Whatever your kid's interest, there is likely an available class, a teacher willing to create something, or include it in an existing class.",
-    name: "Amy",
+      "I have been in association with Insighte for almost 5 to 6 years now. I am very satisfied with them, they have provided very good special educators for my son. Kavita has been teaching my son from August 2021 . He has improved a lot with her teaching , she’s a very patient and dedicated teacher.My son is very comfortable learning with her.",
+    name: "Mohana Rakesh",
     role: "Parent",
     iconColor: "text-pink-500",
   },
   {
     quote:
-      "My daughter loves her Outschool classes and they are incredibly convenient for us as a homeschool family. The teachers are amazing!",
-    name: "Audra",
+      "Kavitha is on time to class, she is able to handle my child attention issues with different activities. She has made improvements in Soorya’s learning. She is Good and energetic. We are so happy with the support we received from Kavitha and Insighte",
+    name: "Vinaya",
     role: "Parent",
     iconColor: "text-blue-500",
   },
   {
     quote:
-      "Variety of classes, expert teachers, classes for introverted students or students looking for social settings. Both core classes and fun electives.",
-    name: "Shauna",
+      "The Insighte team is doing great work for inclusion of special children in a regular school setup . All their shadow teachers are qualified, trained well and patient with kids. Particularly Ms.Sirisha H S , who shadowed my son Arjun had a lot of patience. If some strategy didn't work , she would try for new strategies.I feel my son is very safe with her . In a world of unknowns she has been a great emotional and physical support for him .",
+    name: "Sudha",
     role: "Parent",
     iconColor: "text-yellow-500",
   },
