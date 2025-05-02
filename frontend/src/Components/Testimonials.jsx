@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 
 const testimonials = [
   {
@@ -6,7 +6,6 @@ const testimonials = [
       "The flexibility of Outschool has been a game-changer. The instructors have a remarkable ability to make learning fun and interactive, keeping our child fully engaged throughout the lessons.",
     name: "Xaviera",
     role: "Parent",
-    
     iconColor: "text-purple-700",
   },
   {
@@ -14,7 +13,6 @@ const testimonials = [
       "Outschool has something for everyone. Whatever your kid's interest, there is likely an available class, a teacher willing to create something, or include it in an existing class.",
     name: "Amy",
     role: "Parent",
-    
     iconColor: "text-pink-500",
   },
   {
@@ -22,7 +20,6 @@ const testimonials = [
       "My daughter loves her Outschool classes and they are incredibly convenient for us as a homeschool family. The teachers are amazing!",
     name: "Audra",
     role: "Parent",
-    
     iconColor: "text-blue-500",
   },
   {
@@ -30,24 +27,36 @@ const testimonials = [
       "Variety of classes, expert teachers, classes for introverted students or students looking for social settings. Both core classes and fun electives.",
     name: "Shauna",
     role: "Parent",
-    
     iconColor: "text-yellow-500",
   },
 ];
 
 const Testimonials = () => {
   const scrollRef = useRef(null);
+  const intervalRef = useRef(null);
 
-  const scroll = (direction) => {
-    if (scrollRef.current) {
-      const scrollAmount = 400; // Adjust this value for smoother scrolling
-      if (direction === "left") {
-        scrollRef.current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
-      } else {
-        scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  const startScroll = () => {
+    intervalRef.current = setInterval(() => {
+      if (scrollRef.current) {
+        scrollRef.current.scrollLeft += 1;
+
+        const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+        if (scrollLeft >= scrollWidth / 2) {
+          scrollRef.current.scrollLeft = 0;
+        }
       }
-    }
+    }, 20);
   };
+
+  useEffect(() => {
+    startScroll();
+    return () => clearInterval(intervalRef.current);
+  }, []);
+
+  const pauseScroll = () => clearInterval(intervalRef.current);
+  const resumeScroll = () => startScroll();
+
+  const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
     <div className="bg-gray-100 py-16 px-15">
@@ -61,9 +70,11 @@ const Testimonials = () => {
         {/* Testimonials Wrapper */}
         <div
           ref={scrollRef}
+          onMouseEnter={pauseScroll}
+          onMouseLeave={resumeScroll}
           className="flex overflow-x-scroll gap-6 px-6 scrollbar-hide scroll-smooth"
         >
-          {testimonials.map((testimonial, index) => (
+          {duplicatedTestimonials.map((testimonial, index) => (
             <div
               key={index}
               className="min-w-[350px] max-w-sm bg-white text-gray-900 shadow-lg rounded-xl p-6 transition-transform duration-300 hover:scale-105"
@@ -78,11 +89,7 @@ const Testimonials = () => {
 
               {/* User Info */}
               <div className="flex items-center mt-4">
-                <img
-                  src={testimonial.avatar}
-                  alt={testimonial.name}
-                  className="w-10 h-10 rounded-full mr-3"
-                />
+                <div className="w-10 h-10 bg-gray-300 rounded-full mr-3" />
                 <div>
                   <h4 className="font-semibold">{testimonial.name}</h4>
                   <p className="text-gray-500 text-sm">{testimonial.role}</p>
@@ -91,20 +98,6 @@ const Testimonials = () => {
             </div>
           ))}
         </div>
-
-        {/* Navigation Arrows */}
-        <button
-          onClick={() => scroll("left")}
-          className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-gray-800 p-3 shadow-lg rounded-full hidden md:block hover:bg-gray-200 transition-all"
-        >
-          &#8592;
-        </button>
-        <button
-          onClick={() => scroll("right")}
-          className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white text-gray-800 p-3 shadow-lg rounded-full hidden md:block hover:bg-gray-200 transition-all"
-        >
-          &#8594;
-        </button>
       </div>
     </div>
   );

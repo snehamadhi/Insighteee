@@ -1,97 +1,29 @@
-import { FaChevronRight, FaChevronLeft } from "react-icons/fa";
-import { useRef } from "react";
+import { useState } from "react";
 
-const articles = [
-  {
-    title: "How to Help Children Cope with Stress",
-    author: "Insighte Staff",
-    img: "/assests/articleimg4.jpeg",
-    link: "#",
-  },
-  {
-    title: "The Power of Mindfulness in Child Development",
-    author: "Insighte Staff",
-    img: "/assests/articleimg2.jpeg",
-    link: "#",
-  },
-  {
-    title: "Supporting Kids with Learning Differences",
-    author: "Insighte Staff",
-    img: "/assests/articleimg3.jpeg",
-    link: "#",
-  },
-  {
-    title: "Creating a Calm Environment at Home",
-    author: "Insighte Staff",
-    img: "/assests/articleimg1.jpeg",
-    link: "#",
-  },
-];
-
-   
-
-const ArticleCard = ({ title, author, img, link }) => {
-  return (
-    <div className="min-w-[280px] md:min-w-[350px] bg-white shadow-lg rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105">
-      <img
-        src={img}
-        alt={title}
-        className="w-full h-48 object-cover rounded-xl"
-      />
-      <div className="p-4">
-        <p className="text-sm text-gray-600 font-medium">{author}</p>
-        <h3 className="text-lg font-semibold text-gray-900 mt-2 line-clamp-2">{title}</h3>
-        <a
-          href={link}
-          className="flex items-center mt-3 text-blue-600 font-medium hover:text-blue-800 transition-all"
-        >
-          Read more
-        </a>
-      </div>
-    </div>
-  );
-};
-
-
-
-      
 const ArticlesSection = () => {
-  const scrollRef = useRef(null);
-
-  const scroll = (direction) => {
-    if (scrollRef.current) {
-      const { scrollLeft, clientWidth } = scrollRef.current;
-      const scrollAmount = clientWidth * 0.8;
-      scrollRef.current.scrollTo({
-        left: direction === "left" ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
-
   return (
-    <section className="w-full px-6 md:px-16 py-12 bg-gray-100 relative">
-      <h2 className="text-3xl font-bold text-gray-800 mb-6">Articles you may find helpful</h2>
-      <div className="relative">
-        <button
-          onClick={() => scroll("left")}
-          className="absolute left-0 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full shadow-lg hover:bg-gray-700 focus:outline-none"
-        >
-          <FaChevronLeft size={20} />
-        </button>
-        <div ref={scrollRef} className="overflow-x-auto scrollbar-hide flex gap-6 snap-x snap-mandatory px-10 py-2">
-          {articles.map((article, index) => (
-            <div key={index} className="snap-start">
-              <ArticleCard {...article} />
-            </div>
-          ))}
+    <section className="w-full px-8 md:px-24 py-20 bg-white text-gray-800 relative rounded-xl overflow-hidden">
+      <div className="flex flex-col items-center text-center max-w-5xl mx-auto">
+        <h2 className="text-4xl font-bold mb-8">Try out Suzu AI</h2>
+        <p className="text-lg md:text-xl mb-8 max-w-3xl">
+          Discover the power of Suzu AI, your intelligent assistant. Start chatting now and experience how it can help with your journey. Suzu AI is here to provide you with personalized solutions and support, making your experience better every day.
+        </p>
+        
+        <div className="relative mb-12">
+          {/* Graphics / Illustration */}
+          {/* <img
+            src="/assests/suzu-ai-illustration.png" // You can add a relevant graphic/illustration for Suzu AI
+            alt="Suzu AI"
+            className="w-full h-auto max-w-xl mx-auto rounded-lg shadow-2xl"
+          /> */}
         </div>
-        <button
-          onClick={() => scroll("right")}
-          className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full shadow-lg hover:bg-gray-700 focus:outline-none"
-        >
-          <FaChevronRight size={20} />
-        </button>
+
+        {/* Call to Action Button */}
+        <a href="https://insighte.eastus.cloudapp.azure.com/" target="_blank" rel="noopener noreferrer">
+          <button className="bg-blue-700 text-white px-10 py-4 rounded-full font-semibold text-xl transition-transform duration-300 hover:scale-105 active:scale-95 shadow-2xl">
+            Start Chatting with Suzu AI
+          </button>
+        </a>
       </div>
     </section>
   );

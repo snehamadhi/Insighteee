@@ -33,10 +33,12 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-[100] px-4 lg:px-10 py-0 flex items-center justify-between">
+        <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-50 px-4 lg:px-10 py-0 flex items-center justify-between">
             {/* Logo */}
             <div className="flex items-center space-x-3">
-                <a href="/"><img src="/assests/insighte_logo.png" alt="Insighte Logo" className="h-16 lg:h-20" /></a>
+                <a href="/" className="flex items-center">
+                    <img src="/assests/insighte_logo.png" alt="Insighte Logo" className="h-16 lg:h-20" />
+                </a>
                 <span className="text-2xl font-bold text-purple-700"></span>
             </div>
 
@@ -57,7 +59,7 @@ const Navbar = () => {
             <div className="hidden lg:flex items-center space-x-10 text-gray-700">
                 <Link to='/' className="text-sm hover:text-purple-700 transition duration-300">HOME</Link>
                 <Link to='/about' className="text-sm hover:text-purple-700 transition duration-300">ABOUT</Link>
-                <Link to='/blogs' className="text-sm hover:text-purple-700 transition duration-300">BLOGS</Link>
+                <a href="https://insighte.eastus.cloudapp.azure.com/" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-purple-700 transition duration-300">SUZU AI</a>
 
                 {/* Services Dropdown */}
                 <div className="relative dropdown">
@@ -87,7 +89,7 @@ const Navbar = () => {
             </Link>
 
             {/* Mobile Menu */}
-            <div className={`lg:hidden fixed inset-0 bg-white z-[90] pt-24 pb-6 px-6 transform transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+            <div className={`lg:hidden fixed inset-0 bg-white z-90 pt-24 pb-6 px-6 transform transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                 <div className="flex flex-col space-y-6">
                     <Link to='/' onClick={toggleMobileMenu} className="text-lg text-gray-700 font-medium hover:text-purple-700 transition duration-300">HOME</Link>
                     <Link to='/about' onClick={toggleMobileMenu} className="text-lg text-gray-700 font-medium hover:text-purple-700 transition duration-300">ABOUT</Link>

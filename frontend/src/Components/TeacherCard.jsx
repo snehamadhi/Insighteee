@@ -2,24 +2,24 @@ import React from "react";
 
 const teachers = [
   {
-    name: "ABHIRAM GOOTY",
+    name: "Nikita Nath",
     title: "Literacy & Math Tutor (Dyslexia, Dyscalculia)",
-    image: "/assests/abhi.jpeg",
+    image: "/assests/Nikita_Nath.png",
   },
   {
-    name: "Mrs. Rachel",
-    title: "M.S. Ed, Experienced Teacher, World Traveler, and...",
+    name: "Shaima Nathalia D'Sa",
+    title: "Lead Child Psychologist",
     image: "/assets/image2.jpeg",
   },
   {
-    name: "Teacher Tom Bickmore",
+    name: "Anusha Alva",
     title: "Your Rocket Science, STEM, & Historic Leadership",
-    image: "/assets/image3.jpeg",
+    image: "/assests/anushaalva.jpg",
   },
   {
-    name: "April Hutcheson (Ms. April)",
+    name: "Trisha Senthil",
     title: "Academic meets Creative: An educator of many layers",
-    image: "/assets/image4.jpeg",
+    image: "/assests/thrisha.png",
   },
 ];
 
