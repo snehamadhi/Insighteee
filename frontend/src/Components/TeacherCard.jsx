@@ -3,7 +3,7 @@ import React from "react";
 const teachers = [
   {
     name: "Nikita Nath",
-    title: "Head of Counselling)",
+    title: "Head of Counselling",
     image: "/assests/Nikita_Nath.png",
   },
   {
