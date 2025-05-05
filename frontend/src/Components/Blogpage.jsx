@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 
 const BlogPage = () => {
-  console.log("✅ BlogPage component loaded");
-
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(9);
 
   const blogs = [
     {
@@ -97,6 +96,10 @@ const BlogPage = () => {
     blog.author.toLowerCase().includes(query.toLowerCase())
   );
 
+  const loadMoreBlogs = () => {
+    setVisibleCount((prevCount) => prevCount + 6);
+  };
+
   return (
     <div className="bg-gradient-to-b from-pink-50 via-purple-50 to-white min-h-screen pb-20">
       <div className="text-center py-34 px-4 rounded-b-[4rem] bg-gradient-to-br from-pink-100 via-purple-100 to-pink-200">
@@ -118,38 +121,63 @@ const BlogPage = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-10 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-        {filteredBlogs.length > 0 ? (
-          filteredBlogs.map((blog, index) => (
-            <a
-              key={index}
-              href={blog.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white rounded-3xl shadow-lg hover:shadow-xl transition-transform duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col justify-between"
-            >
-              <img
-                src={blog.image}
-                alt={blog.title}
-                className="w-full h-44 object-cover rounded-t-3xl"
-              />
-              <div className="p-4">
-                <p className="text-xs text-gray-400 mb-1">📅 {blog.date}</p>
-                <h3 className="text-base font-bold text-purple-900 mb-2 leading-tight">
-                  {blog.title}
-                </h3>
-                <p className="text-sm text-purple-600 font-medium">👤 {blog.author}</p>
-              </div>
-            </a>
-          ))
-        ) : (
-          <div className="text-center col-span-full text-purple-500 font-medium">
-            No blogs found matching your search.
-          </div>
-        )}
+      {/* Blog Grid */}
+      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
+        {filteredBlogs.slice(0, visibleCount).map((blog, index) => (
+          <a
+            key={index}
+            href={blog.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative bg-white rounded-3xl shadow-lg hover:shadow-xl transition-transform duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col justify-between group"
+          >
+            <img
+              src={blog.image}
+              alt={blog.title}
+              className="w-full h-44 object-cover rounded-t-3xl transition-transform duration-300 transform group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-pink-100 via-purple-100 to-pink-200 bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span className="text-purple-900 text-lg font-semibold transform translate-y-5 group-hover:translate-y-0 transition-transform duration-300">
+                Read More
+              </span>
+            </div>
+            <div className="p-4">
+              <p className="text-xs text-gray-400 mb-1">📅 {blog.date}</p>
+              <h3 className="text-xl md:text-2xl font-extrabold text-purple-900 mb-2 leading-snug">
+                {blog.title}
+              </h3>
+              <p className="text-sm text-purple-600 font-medium">👤 {blog.author}</p>
+            </div>
+          </a>
+        ))}
       </div>
+
+      {/* ✅ Centered "Load More" Button OUTSIDE the grid */}
+      {filteredBlogs.length > visibleCount && (
+        <div className="flex justify-center mt-0 mb-16">
+          <button
+            onClick={loadMoreBlogs}
+            className="px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-pink-200 to-purple-700 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+          >
+            Load More
+          </button>
+        </div>
+      )}
     </div>
   );
 };
 
 export default BlogPage;
+
+
+
+
+
+
+
+
+
+
+
+
+
