@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 const BlogPage = () => {
   const [query, setQuery] = useState("");
@@ -11,6 +12,7 @@ const BlogPage = () => {
       date: "April 3, 2025",
       image: "https://images.unsplash.com/photo-children-talking",
       link: "https://yourdomain.com/blogs/counselor-for-child"
+      
     },
     {
       title: "Managing Anxiety in Children: Helping Your Child Find Calm",
@@ -18,6 +20,7 @@ const BlogPage = () => {
       date: "April 3, 2025",
       image: "https://images.unsplash.com/photo-anxious-child",
       link: "https://yourdomain.com/blogs/managing-anxiety"
+      
     },
     {
       title: "Understanding Autism: A Parent’s Guide to Support and Care",
@@ -124,13 +127,11 @@ const BlogPage = () => {
       {/* Blog Grid */}
       <div className="max-w-7xl mx-auto px-6 py-16 grid gap-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
         {filteredBlogs.slice(0, visibleCount).map((blog, index) => (
-          <a
-            key={index}
-            href={blog.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative bg-white rounded-3xl shadow-lg hover:shadow-xl transition-transform duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col justify-between group"
-          >
+          <Link
+          key={index}
+          to={`/blogs/${blog.id}`}
+          className="relative bg-white rounded-3xl shadow-lg hover:shadow-xl transition-transform duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col justify-between group"
+        >
             <img
               src={blog.image}
               alt={blog.title}
@@ -148,7 +149,7 @@ const BlogPage = () => {
               </h3>
               <p className="text-sm text-purple-600 font-medium">👤 {blog.author}</p>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
 
