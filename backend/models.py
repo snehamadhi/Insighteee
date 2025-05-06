@@ -36,8 +36,6 @@ class Appointment(Base):
 
 from sqlalchemy import Column, Integer, String, Text, DateTime
 from datetime import datetime
-
-
 class Blog(Base):
     __tablename__ = "blogs"
 
