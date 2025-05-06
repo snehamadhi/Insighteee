@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 const BlogPage = () => {
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(9);
+  const [clickedCard, setClickedCard] = useState(null);
 
   const blogs = [
     {
@@ -126,11 +127,13 @@ const BlogPage = () => {
 
       {/* Blog Grid */}
       <div className="max-w-7xl mx-auto px-6 py-16 grid gap-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
-        {filteredBlogs.slice(0, visibleCount).map((blog, index) => (
+        {blogs.map((blog, index) => (
+        
           <Link
           key={index}
           to={`/blogs/${blog.id}`}
-          className="relative bg-white rounded-3xl shadow-lg hover:shadow-xl transition-transform duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col justify-between group"
+          className={`relative ${clickedCard === index ? 'scale-110 transition-all duration-500' : ''} bg-white rounded-3xl shadow-lg hover:shadow-xl transition-transform duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col justify-between group`}
+          onClick={() => setClickedCard(index)}
         >
             <img
               src={blog.image}
