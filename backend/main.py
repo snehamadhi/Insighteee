@@ -1,16 +1,21 @@
-from fastapi import FastAPI,Depends
+from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
-from database import SessionLocal,engine
-from models import contactForm, bookAppointment
-from schemas import ContactUsCreate,ContactUs as ContactUsSchema
-from schemas import BookAppointmentCreate, BookAppointment as AppointmentSchema
-from schemas import AppointmentCreate, AppointmentResponse
 from fastapi.middleware.cors import CORSMiddleware
-import models 
-import httpx
+from typing import List
 
+from database import SessionLocal, engine
+import models
+from models import contactForm, bookAppointment, Blog, Appointment
+from schemas import (
+    ContactUsCreate, ContactUs as ContactUsSchema,
+    BookAppointmentCreate, BookAppointment as AppointmentSchema,
+    AppointmentCreate, AppointmentResponse,
+    BlogSchema
+)
 
-app=FastAPI()
+models.Base.metadata.create_all(bind=engine)
+
+app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
@@ -20,7 +25,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 def get_db():
     db = SessionLocal()
     try:
@@ -28,23 +32,11 @@ def get_db():
     finally:
         db.close()
 
-# Create the tables in the database (run this once)
-@app.on_event("startup")
-def create_tables():
-    models.Base.metadata.create_all(bind=engine)
+# --- ROUTES ---
 
-# Route to book an appointment
 @app.post("/book-counselling-appointment/", response_model=AppointmentResponse)
-async def book_appointment(appointment: AppointmentCreate, db: Session = Depends(get_db)):
-    db_appointment = models.Appointment(
-        name=appointment.name,
-        phone_num=appointment.phone_num,
-        email=appointment.email,
-        counsellorName=appointment.counsellorName,
-        address=appointment.address,
-        date=appointment.date,
-        time=appointment.time
-    )
+async def book_counselling_appointment(appointment: AppointmentCreate, db: Session = Depends(get_db)):
+    db_appointment = Appointment(**appointment.dict())
     db.add(db_appointment)
     db.commit()
     db.refresh(db_appointment)
@@ -58,10 +50,28 @@ async def create_contact_entry(data: ContactUsCreate, db: Session = Depends(get_
     db.refresh(new_entry)
     return new_entry
 
-@app.post("/book-appointment/",response_model=AppointmentSchema)
+@app.post("/book-appointment/", response_model=AppointmentSchema)
 async def book_appointment(data: BookAppointmentCreate, db: Session = Depends(get_db)):
     new_entry = bookAppointment(**data.dict())
     db.add(new_entry)
     db.commit()
     db.refresh(new_entry)
     return new_entry
+
+@app.get("/blog/{id}", response_model=BlogSchema)
+def get_blog_by_id(id: int, db: Session = Depends(get_db)):
+    blog = db.query(Blog).filter(Blog.id == id).first()
+    if not blog:
+        raise HTTPException(status_code=404, detail="Blog not found")
+    return blog
+
+@app.get("/blogs", response_model=List[BlogSchema])
+def get_blogs(page: int = 1, db: Session = Depends(get_db)):
+    # Limit to 9 blogs per page
+    limit = 9
+    offset = (page - 1) * limit
+    
+    # Query to get the blogs based on the page number
+    blogs = db.query(Blog).order_by(Blog.id.asc()).offset(offset).limit(limit).all()
+    
+    return blogs

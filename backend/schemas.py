@@ -1,5 +1,9 @@
 from pydantic import BaseModel
-from datetime import date, time
+from datetime import date, time ,datetime
+
+from typing import Optional
+
+
 
 class AppointmentBase(BaseModel):
     name: str
@@ -47,3 +51,21 @@ class BookAppointment(BookAppointmentCreate):
     class Config:
         orm_mode = True
 
+
+class BlogSchema(BaseModel):
+    id: int
+    name: str
+    slug: Optional[str] = None
+    collection_id: Optional[str] = None
+    item_id: Optional[str] = None
+    created_on: datetime
+    updated_on: datetime
+    published_on: datetime
+    main_image: Optional[str] = None
+    blog_post: str
+    post_description: Optional[str] = None
+    author_name: Optional[str] = None
+    author_image: Optional[str] = None
+
+    class Config:
+        orm_mode = True
