@@ -19,7 +19,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["*","http://localhost:5173/blogs"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -33,6 +33,10 @@ def get_db():
         db.close()
 
 # --- ROUTES ---
+@app.get('/')
+def home():
+    return 'Hello World'
+
 
 @app.post("/book-counselling-appointment/", response_model=AppointmentResponse)
 async def book_counselling_appointment(appointment: AppointmentCreate, db: Session = Depends(get_db)):
