@@ -13,12 +13,13 @@ const Counselling = () => {
   return (
     <div>
       <CounsellingHero/>
+      <CounselorSelection />
       <ProcedureCard/>
       {/* <ProcedureCard2/>
       <ProcedureCard3/> */}
       <OurServices />
       <CounsellingTestimonials />
-      <CounselorSelection />
+      
       <Footer />
     </div>
   )
