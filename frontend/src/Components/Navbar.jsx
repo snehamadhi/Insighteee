@@ -27,7 +27,7 @@ const Navbar = () => {
 
     const toggleMobileMenu = () => {
         setIsMobileMenuOpen(!isMobileMenuOpen);
-        setOpenDropdown(null); // close dropdowns when menu is toggled
+        setOpenDropdown(null);
     };
 
     return (
@@ -54,22 +54,8 @@ const Navbar = () => {
             {/* Desktop Nav */}
             <div className="hidden lg:flex items-center space-x-10 text-gray-700">
                 <Link to='/' className="text-sm hover:text-purple-700 transition duration-300">HOME</Link>
-
-                {/* ABOUT Dropdown */}
-                <div className="relative dropdown">
-                    <button
-                        onClick={() => setOpenDropdown(openDropdown === 'about' ? null : 'about')}
-                        className="text-sm hover:text-purple-700 cursor-pointer transition duration-100 focus:outline-none"
-                    >
-                        ABOUT ▼
-                    </button>
-                    <div className={`absolute top-full left-0 mt-2 w-40 bg-white text-black rounded-lg shadow-lg z-50 transition-all duration-200 ease-in-out ${openDropdown === 'about' ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`}>
-                        <Link to="/about" onClick={() => setOpenDropdown(null)} className="block px-4 py-2 hover:bg-gray-200 text-sm">About</Link>
-                        <Link to="/blogs" onClick={() => setOpenDropdown(null)} className="block px-4 py-2 hover:bg-gray-200 text-sm">Blog</Link>
-                    </div>
-                </div>
-
-                <a href="https://insighte.eastus.cloudapp.azure.com/" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-purple-700 transition duration-300">SUZU AI</a>
+                <Link to='/about' className="text-sm hover:text-purple-700 transition duration-300">ABOUT</Link>
+                <Link to='/blogs' className="text-sm hover:text-purple-700 transition duration-300">BLOGS</Link>
 
                 {/* SERVICES Dropdown */}
                 <div className="relative dropdown">
@@ -123,7 +109,6 @@ const Navbar = () => {
 
                     <Link to='/contact-us' onClick={toggleMobileMenu} className="text-lg text-gray-700 font-medium hover:text-purple-700 transition duration-300">CONTACT US</Link>
 
-                    {/* Book Appointment (Mobile) */}
                     <Link to='/appform' onClick={toggleMobileMenu} className="mt-4">
                         <button className="w-full relative overflow-hidden bg-purple-700 text-white px-6 py-3 rounded-full font-semibold transition-transform duration-300 hover:scale-105 active:scale-95 before:absolute before:inset-0 before:bg-white/20 before:opacity-0 before:rounded-full before:transition-opacity before:duration-300 hover:before:opacity-100">
                             BOOK APPOINTMENT
