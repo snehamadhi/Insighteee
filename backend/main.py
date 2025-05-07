@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List
+from fastapi.middleware.cors import CORSMiddleware
 
 from database import SessionLocal, engine
 import models
@@ -19,11 +20,12 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*","http://localhost:5173/blogs"],
+    allow_origins=["http://localhost:5173"],  # ✅ This is correct
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 def get_db():
     db = SessionLocal()
