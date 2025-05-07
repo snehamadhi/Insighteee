@@ -30,9 +30,14 @@ const TeacherCards = () => {
       <div className="flex flex-wrap justify-center gap-10">
         {teachers.map((teacher, index) => (
           <div key={index} className="w-72 bg-white shadow-xl rounded-2xl overflow-hidden p-6 text-center hover:scale-105 transition-transform duration-300">
-            <div className="mx-auto w-36 h-36 rounded-full overflow-hidden border-4 border-purple-200 shadow-md">
-              <img src={teacher.image} alt={teacher.name} className="w-full h-full object-cover" />
-            </div>
+           <div className="mx-auto w-36 h-36 rounded-xl overflow-hidden border-4 border-purple-200 shadow-md">
+  <img
+    src={teacher.image}
+    alt={teacher.name}
+    className="w-full h-full object-cover"
+  />
+</div>
+
             <div className="mt-5">
               <h3 className="text-lg font-semibold text-gray-800 leading-tight">{teacher.name}</h3>
               {teacher.link ? (
