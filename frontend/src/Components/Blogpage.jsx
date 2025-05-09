@@ -99,6 +99,31 @@ const BlogPage = () => {
           {loading ? "Loading..." : "Load More"}
         </button>
       </div>
+
+      {/* Scroll Up Button */}
+      {/* <div className="fixed bottom-10 right-10">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center justify-center p-3 rounded-full bg-gradient-to-r from-pink-200 to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            className="h-6 w-6 text-white"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M5 15l7-7 7 7"
+            />
+          </svg>
+        </button>
+      </div> */}
     </div>
   );
 };
