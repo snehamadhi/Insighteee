@@ -83,7 +83,8 @@ const Navbar = () => {
             </Link>
 
             {/* Mobile Menu */}
-            <div className={`lg:hidden fixed inset-0 bg-white z-90 pt-24 pb-6 px-6 transform transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+            <div className={`lg:hidden fixed top-0 left-0 right-0 bottom-0 w-full bg-white z-40 pt-24 pb-6 px-6 transform transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+
                 <div className="flex flex-col space-y-6">
                     <Link to='/' onClick={toggleMobileMenu} className="text-lg text-gray-700 font-medium hover:text-purple-700 transition duration-300">HOME</Link>
                     <Link to='/about' onClick={toggleMobileMenu} className="text-lg text-gray-700 font-medium hover:text-purple-700 transition duration-300">ABOUT</Link>
@@ -117,6 +118,7 @@ const Navbar = () => {
                 </div>
             </div>
         </nav>
+        
     );
 };
 
