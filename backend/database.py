@@ -7,11 +7,14 @@ from dotenv import load_dotenv
 # Load environment variables from .env
 load_dotenv()
 
-# Get the database URL
+# Get the database URL from the environment variable
 DATABASE_URL = os.getenv("DATABASE_URL")
+print(DATABASE_URL)
+# Create the engine with SSL mode argument
+engine = create_engine(DATABASE_URL, connect_args={"sslmode": "require"})
 
-# Create the engine
-engine = create_engine(DATABASE_URL)
+# SessionLocal for handling database sessions
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
 
+# Base class for declarative models
+Base = declarative_base()

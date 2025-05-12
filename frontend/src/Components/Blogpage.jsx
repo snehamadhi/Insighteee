@@ -1,100 +1,41 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import axios from "axios";
 
 const BlogPage = () => {
-  console.log("✅ BlogPage component loaded");
-
   const [query, setQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [clickedCard, setClickedCard] = useState(null);
 
-  const blogs = [
-    {
-      title: "How to Choose the Best Counselor for Your Child’s Needs",
-      author: "Ishani Nayak",
-      date: "April 3, 2025",
-      image: "https://images.unsplash.com/photo-children-talking",
-      link: "https://yourdomain.com/blogs/counselor-for-child"
-    },
-    {
-      title: "Managing Anxiety in Children: Helping Your Child Find Calm",
-      author: "Sejal P Sajeev",
-      date: "April 3, 2025",
-      image: "https://images.unsplash.com/photo-anxious-child",
-      link: "https://yourdomain.com/blogs/managing-anxiety"
-    },
-    {
-      title: "Understanding Autism: A Parent’s Guide to Support and Care",
-      author: "Ritika Sharma",
-      date: "April 2, 2025",
-      image: "https://images.unsplash.com/photo-autism-guide",
-      link: "https://yourdomain.com/blogs/understanding-autism"
-    },
-    {
-      title: "Empowering Neurodivergent Kids Through Positive Parenting",
-      author: "Rahul Mehta",
-      date: "April 1, 2025",
-      image: "https://images.unsplash.com/photo-positive-parenting",
-      link: "https://yourdomain.com/blogs/positive-parenting"
-    },
-    {
-      title: "Routine and Structure for Children with ADHD",
-      author: "Ananya Roy",
-      date: "March 30, 2025",
-      image: "https://images.unsplash.com/photo-adhd-routine",
-      link: "https://yourdomain.com/blogs/adhd-routine"
-    },
-    {
-      title: "Navigating Sensory Sensitivities at Home and School",
-      author: "Vikram Patel",
-      date: "March 28, 2025",
-      image: "https://images.unsplash.com/photo-sensory-home-school",
-      link: "https://yourdomain.com/blogs/sensory-sensitivities"
-    },
-    {
-      title: "Supporting Emotional Regulation in Neurodivergent Kids",
-      author: "Divya Kulkarni",
-      date: "March 27, 2025",
-      image: "https://images.unsplash.com/photo-emotional-regulation",
-      link: "https://yourdomain.com/blogs/emotional-regulation"
-    },
-    {
-      title: "Creating Inclusive Classrooms for All Learners",
-      author: "Nikhil Arora",
-      date: "March 25, 2025",
-      image: "https://images.unsplash.com/photo-inclusive-classroom",
-      link: "https://yourdomain.com/blogs/inclusive-classroom"
-    },
-    {
-      title: "Therapies and Interventions: What Works Best?",
-      author: "Pooja Singh",
-      date: "March 22, 2025",
-      image: "https://images.unsplash.com/photo-therapies-intervention",
-      link: "https://yourdomain.com/blogs/therapies-interventions"
-    },
-    {
-      title: "Balancing Screen Time for Neurodivergent Children",
-      author: "Arjun Desai",
-      date: "March 20, 2025",
-      image: "https://images.unsplash.com/photo-screen-time",
-      link: "https://yourdomain.com/blogs/screen-time-balance"
-    },
-    {
-      title: "Helping Your Child Thrive in Social Settings",
-      author: "Neha Kapoor",
-      date: "March 18, 2025",
-      image: "https://images.unsplash.com/photo-social-skills",
-      link: "https://yourdomain.com/blogs/social-skills"
-    },
-    {
-      title: "Developing Communication Skills in Neurodivergent Children",
-      author: "Rohan Das",
-      date: "March 15, 2025",
-      image: "https://images.unsplash.com/photo-communication-skills",
-      link: "https://yourdomain.com/blogs/communication-skills"
-    }
-  ];
+  // Fetch blogs with pagination
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get(`http://127.0.0.1:8000/blogs?page=${currentPage}`);
+        const newBlogs = response.data;
 
+        // Prevent duplicates using blog ID
+        setBlogs((prevBlogs) => {
+          const existingIds = new Set(prevBlogs.map((b) => b.id));
+          const uniqueNew = newBlogs.filter((b) => !existingIds.has(b.id));
+          return [...prevBlogs, ...uniqueNew];
+        });
+      } catch (error) {
+        console.error("Error fetching blogs:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBlogs();
+  }, [currentPage]);
+
+  // Filter by search query
   const filteredBlogs = blogs.filter((blog) =>
-    blog.title.toLowerCase().includes(query.toLowerCase()) ||
-    blog.author.toLowerCase().includes(query.toLowerCase())
+    blog.name.toLowerCase().includes(query.toLowerCase())
   );
 
   return (
@@ -107,47 +48,82 @@ const BlogPage = () => {
           Our Latest Blogs
         </h2>
 
-        <div className="mt-6 max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-4">
+        {/* Search */}
+        <div className="max-w-xl mx-auto mt-4">
           <input
             type="text"
+            placeholder="Search by blog title..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search blogs by title or author..."
-            className="w-full px-4 py-3 rounded-lg border border-purple-200 text-purple-900 focus:ring-2 focus:ring-pink-400 focus:outline-none bg-white shadow-sm"
+            className="w-full px-6 py-3 rounded-full border border-purple-300 shadow-md focus:outline-none focus:ring-2 focus:ring-purple-400 bg-white text-purple-800 placeholder-purple-400"
           />
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-10 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-        {filteredBlogs.length > 0 ? (
-          filteredBlogs.map((blog, index) => (
-            <a
-              key={index}
-              href={blog.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white rounded-3xl shadow-lg hover:shadow-xl transition-transform duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col justify-between"
-            >
-              <img
-                src={blog.image}
-                alt={blog.title}
-                className="w-full h-44 object-cover rounded-t-3xl"
-              />
-              <div className="p-4">
-                <p className="text-xs text-gray-400 mb-1">📅 {blog.date}</p>
-                <h3 className="text-base font-bold text-purple-900 mb-2 leading-tight">
-                  {blog.title}
-                </h3>
-                <p className="text-sm text-purple-600 font-medium">👤 {blog.author}</p>
-              </div>
-            </a>
-          ))
-        ) : (
-          <div className="text-center col-span-full text-purple-500 font-medium">
-            No blogs found matching your search.
-          </div>
-        )}
+      {/* Blog Grid */}
+      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        {(query ? filteredBlogs : blogs).map((blog, index) => (
+          <Link
+            key={blog.id}
+            to={`/blogs/${blog.id}`}
+            className={`relative ${clickedCard === index ? 'scale-110 transition-all duration-500' : ''} bg-white rounded-3xl shadow-lg hover:shadow-xl transition-transform duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col justify-between group`}
+            onClick={() => setClickedCard(index)}
+          >
+            <img
+              src={blog.main_image}
+              alt={blog.name}
+              className="w-full h-44 object-cover rounded-t-3xl transition-transform duration-300 transform group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-pink-100 via-purple-100 to-pink-200 bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span className="text-purple-900 text-lg font-semibold transform translate-y-5 group-hover:translate-y-0 transition-transform duration-300">
+                Read More
+              </span>
+            </div>
+            <div className="p-4">
+              <h3 className="text-xl md:text-2xl font-extrabold text-purple-900 mb-2 leading-snug">
+                {blog.name}
+              </h3>
+              <p className="text-sm text-purple-600 font-medium">👤 {blog.author_name}</p>
+            </div>
+          </Link>
+        ))}
       </div>
+
+      {/* Load More Button */}
+      <div className="flex justify-center mt-6">
+        <button
+          onClick={() => setCurrentPage((prev) => prev + 1)}
+          disabled={loading}
+          className="px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-pink-200 to-purple-700 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
+        >
+          {loading ? "Loading..." : "Load More"}
+        </button>
+      </div>
+
+      {/* Scroll Up Button */}
+      {/* <div className="fixed bottom-10 right-10">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center justify-center p-3 rounded-full bg-gradient-to-r from-pink-200 to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            className="h-6 w-6 text-white"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M5 15l7-7 7 7"
+            />
+          </svg>
+        </button>
+      </div> */}
     </div>
   );
 };
