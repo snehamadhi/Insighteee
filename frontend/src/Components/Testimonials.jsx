@@ -7,6 +7,7 @@ const testimonials = [
     name: "Sameera",
     role: "Parent",
     iconColor: "text-purple-700",
+    image: "/assests/girlpic.png",
   },
   {
     quote:
@@ -14,6 +15,7 @@ const testimonials = [
     name: "Mohana Rakesh",
     role: "Parent",
     iconColor: "text-pink-500",
+    image: "/assests/girl2.png",
   },
   {
     quote:
@@ -21,6 +23,7 @@ const testimonials = [
     name: "Vinaya",
     role: "Parent",
     iconColor: "text-blue-500",
+    image: "/assests/girl3.png",
   },
   {
     quote:
@@ -28,6 +31,7 @@ const testimonials = [
     name: "Sudha",
     role: "Parent",
     iconColor: "text-yellow-500",
+    image: "/assests/girl4.png",
   },
 ];
 
@@ -89,7 +93,12 @@ const Testimonials = () => {
 
               {/* User Info */}
               <div className="flex items-center mt-4">
-                <div className="w-10 h-10 bg-gray-300 rounded-full mr-3" />
+               <img
+                src={testimonial.image}
+                alt={testimonial.name}
+                className="w-10 h-10 rounded-full object-cover mr-3"
+              />
+
                 <div>
                   <h4 className="font-semibold">{testimonial.name}</h4>
                   <p className="text-gray-500 text-sm">{testimonial.role}</p>
